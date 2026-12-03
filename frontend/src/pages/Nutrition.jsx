@@ -78,7 +78,7 @@ const Nutrition = () => {
         <h2 className="text-lg sm:text-2xl font-bold flex items-center gap-2">
           <Apple className="text-red-500 fill-red-500 h-5 w-5 sm:h-6 sm:w-6" /> Nutrition Coach
         </h2>
-        <p className="text-text-secondary text-xs sm:text-sm mt-0.5">
+        <p className="text-text-secondary text-xs sm:text-sm mt-1.5">
           Get instant nutrition insights, healthier food choices, and personalized meal recommendations tailored to your wellness journey.
         </p>
       </header>

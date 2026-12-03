@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: 'Roboto', Arial, sans-serif;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
   
   --color-background: var(--bg-background);
   --color-card: var(--bg-card);
@@ -33,33 +33,36 @@
   }
 
   body {
-    @apply bg-background text-text-sky transition-colors duration-300;
-    font-family: Roboto, Arial, sans-serif;
+    @apply bg-background text-text-sky transition-colors duration-300 font-sans antialiased;
+    font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
     font-weight: 500;
     font-synthesis: none;
+    font-feature-settings: "cv11", "ss01";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    letter-spacing: normal;
   }
 
-  *,
-  *::before,
-  *::after {
-    font-family: Roboto, Arial, sans-serif !important;
+  button,
+  input,
+  select,
+  textarea {
+    font-family: inherit;
   }
 
   h1,
-  h1 * {
-    font-weight: 700 !important;
-  }
-
   h2,
-  h2 * {
-    font-weight: 700 !important;
+  h3,
+  h1 *,
+  h2 *,
+  h3 * {
+    font-weight: 600 !important;
+    letter-spacing: -0.025em;
   }
 
-  h3,
   h4,
   h5,
   h6,
-  h3 *,
   h4 *,
   h5 *,
   h6 * {
@@ -72,6 +75,7 @@
   select,
   textarea {
     font-weight: 500 !important;
+    letter-spacing: normal;
   }
 
   button,
@@ -265,6 +269,8 @@
 
 .landing-hero-background > h1 {
   margin-bottom: 8px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.025em;
 }
 
 .landing-hero-background > h1 + p {

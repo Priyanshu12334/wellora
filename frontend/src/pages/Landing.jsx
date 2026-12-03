@@ -189,7 +189,7 @@ const Landing = () => {
           <span className="inline-block text-xs sm:text-sm font-semibold tracking-wider text-white uppercase bg-[#0EA5E9] px-4 py-1.5 rounded-full border-0 shadow-[0_6px_16px_rgba(14,165,233,0.25)] hover:shadow-[0_8px_20px_rgba(14,165,233,0.35)] hover:-translate-y-0.5 transition-all duration-200 ease cursor-default">
             FAQ
           </span>
-          <h2 className="text-2xl sm:text-3xl font-bold mt-4 text-text-sky mb-8">
+          <h2 className="text-xl sm:text-2xl font-bold mt-4 text-text-sky mb-8">
             Frequently Asked Questions
           </h2>
 
@@ -204,7 +204,7 @@ const Landing = () => {
                 >
                   <button
                     onClick={() => toggleFaq(index)}
-                    className="w-full flex items-center justify-between py-4 px-5 sm:px-6 text-left font-bold text-base sm:text-lg text-text-sky transition-colors cursor-pointer gap-4"
+                    className="w-full flex items-center justify-between py-4 px-5 sm:px-6 text-left font-bold text-sm sm:text-base text-text-sky transition-colors cursor-pointer gap-4"
                     aria-expanded={isOpen}
                   >
                     <span>{faq.question}</span>
@@ -220,15 +220,15 @@ const Landing = () => {
                         initial={{ height: 0, opacity: 0 }}
                         animate={{ height: 'auto', opacity: 1 }}
                         exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.3, ease: [0.4, 0, 0.2, 1] }}
-                        className="overflow-hidden"
+                        transition={{ height: { duration: 0.32, ease: [0.22, 1, 0.36, 1] }, opacity: { duration: 0.2, ease: 'easeOut' } }}
+                        className="overflow-hidden will-change-[height]"
                       >
                         <motion.p
-                          initial={{ y: -6 }}
-                          animate={{ y: 0 }}
-                          exit={{ y: -6 }}
-                          transition={{ duration: 0.25, ease: [0.4, 0, 0.2, 1] }}
-                          className="px-5 pb-5 sm:px-6 sm:pb-5 pt-0 text-text-secondary text-sm sm:text-base leading-relaxed"
+                          initial={{ y: -6, opacity: 0 }}
+                          animate={{ y: 0, opacity: 1 }}
+                          exit={{ y: -6, opacity: 0 }}
+                          transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                          className="px-5 pb-5 sm:px-6 sm:pb-5 pt-0 text-text-secondary text-xs sm:text-sm leading-relaxed"
                         >
                           {faq.answer}
                         </motion.p>
