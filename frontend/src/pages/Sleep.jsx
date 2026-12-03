@@ -204,17 +204,17 @@ const Sleep = () => {
   return (
     <div className="space-y-6 max-w-2xl mx-auto w-full">
       <div className="flex justify-between items-center">
-        <h2 className="text-2xl font-bold flex items-center gap-2">
+        <h2 className="text-lg sm:text-2xl font-bold flex items-center gap-2">
           {/* Moon glows softly for ~1.8s after a successful log */}
           <Moon
-            className={`text-[#6366F1] transition-all duration-300 ${glowing ? 'animate-moon-glow' : ''}`}
+            className={`h-5 w-5 sm:h-6 sm:w-6 text-[#6366F1] transition-all duration-300 ${glowing ? 'animate-moon-glow' : ''}`}
           />
           Sleep Tracking
         </h2>
         <button
           onClick={resetToday}
           disabled={loading}
-          className="flex items-center gap-2 text-sm text-text-secondary hover:text-red-500 transition-colors disabled:opacity-50 cursor-pointer"
+          className="flex items-center gap-2 text-xs sm:text-sm text-text-secondary hover:text-red-500 transition-colors disabled:opacity-50 cursor-pointer"
         >
           <RotateCcw className="w-4 h-4" /> Reset Today's Sleep
         </button>

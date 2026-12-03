@@ -137,7 +137,7 @@ const AIChat = () => {
           </div>
           <div>
             <h2 className="text-lg md:text-xl font-bold text-text-sky tracking-tight">AI Health Assistant</h2>
-            <p className="text-xs text-text-secondary">Personalized wellness advice powered by Wellora</p>
+            <p className="text-xs text-text-secondary mt-0.5">Personalized wellness advice powered by Wellora</p>
           </div>
         </div>
         {messages.length > 0 && (

@@ -109,7 +109,7 @@ const Settings = () => {
 
  return (
  <div className="space-y-6 max-w-2xl mx-auto w-full pb-8">
- <h2 className="text-2xl font-bold flex items-center gap-2"><SettingsIcon className="text-text-secondary"/> Settings</h2>
+ <h2 className="text-lg sm:text-2xl font-bold flex items-center gap-2"><SettingsIcon className="text-text-secondary h-5 w-5 sm:h-6 sm:w-6"/> Settings</h2>
  
  <div className="glass-card overflow-hidden">
  <form onSubmit={handleSave} className="p-6 space-y-6 border-b border-border-color">

@@ -199,14 +199,14 @@ const Dashboard = () => {
       <header className="mb-8 flex justify-between items-start gap-3">
         <div className="min-w-0 flex-1">
           <motion.h1 
-            className="text-xl sm:text-2xl lg:text-3xl font-semibold tracking-tight truncate"
+            className="text-lg sm:text-2xl lg:text-3xl font-semibold tracking-tight truncate"
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
           >
             Hi, {displayName.split(' ')[0]}
           </motion.h1>
           <motion.p 
-            className="text-xs sm:text-sm text-text-secondary mt-1"
+            className="text-xs sm:text-sm text-text-secondary mt-0.5"
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.1 }}

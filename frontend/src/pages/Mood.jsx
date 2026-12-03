@@ -235,13 +235,13 @@ const Mood = () => {
   return (
     <div className="space-y-6 max-w-2xl mx-auto w-full">
       <div className="flex justify-between items-center">
-        <h2 className="text-2xl font-bold flex items-center gap-2">
-          <Smile className="text-orange-500"/> Mood Tracking
+        <h2 className="text-lg sm:text-2xl font-bold flex items-center gap-2">
+          <Smile className="text-orange-500 h-5 w-5 sm:h-6 sm:w-6"/> Mood Tracking
         </h2>
         <button
           onClick={resetToday}
           disabled={loading}
-          className="flex items-center gap-2 text-sm text-text-secondary hover:text-red-500 transition-colors disabled:opacity-50 cursor-pointer"
+          className="flex items-center gap-2 text-xs sm:text-sm text-text-secondary hover:text-red-500 transition-colors disabled:opacity-50 cursor-pointer"
         >
           <RotateCcw className="w-4 h-4" /> Reset Today
         </button>

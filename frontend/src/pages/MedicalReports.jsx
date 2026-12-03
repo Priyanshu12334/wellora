@@ -162,11 +162,11 @@ const MedicalReports = () => {
   return (
     <div className="space-y-6">
       <header className="mb-4">
-        <h1 className="text-xl sm:text-2xl md:text-4xl font-bold flex items-center gap-2">
-          <FileText className="text-red-800 w-6 h-6 sm:w-8 sm:h-8 md:w-10 md:h-10 shrink-0" />
+        <h1 className="text-lg sm:text-2xl md:text-4xl font-bold flex items-center gap-2">
+          <FileText className="text-red-800 w-5 h-5 sm:w-8 sm:h-8 md:w-10 md:h-10 shrink-0" />
           Medical Report Simplifier
         </h1>
-        <p className="text-text-secondary mt-1">
+        <p className="text-text-secondary text-xs sm:text-base mt-1.5">
           Upload PDF or image medical reports to extract, analyze, and translate clinical terms into patient-friendly summaries.
         </p>
       </header>
