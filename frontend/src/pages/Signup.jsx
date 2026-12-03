@@ -4,18 +4,22 @@ import { useAuth } from '../context/AuthContext';
 import { toast } from 'react-toastify';
 import { User, Mail, Lock, HeartPulse } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { useSlowServerWait } from '../hooks/useSlowServerWait';
+import SlowServerNotice from '../components/common/SlowServerNotice';
 
 const Signup = () => {
  const [name, setName] = useState('');
  const [email, setEmail] = useState('');
  const [password, setPassword] = useState('');
  const [loading, setLoading] = useState(false);
+ const { waitStage, startWait, resetWait } = useSlowServerWait();
  const { signup } = useAuth();
  const navigate = useNavigate();
 
  const handleSubmit = async (e) => {
    e.preventDefault();
    setLoading(true);
+   startWait();
    try {
      await signup(name, email, password);
      toast.success('Registration successful. Please login.');
@@ -32,6 +36,7 @@ const Signup = () => {
        toast.error(msg || 'Signup failed');
      }
    } finally {
+     resetWait();
      setLoading(false);
    }
  };
@@ -92,9 +97,12 @@ const Signup = () => {
  onChange={(e) => setPassword(e.target.value)}
  />
  </div>
+ <div>
  <button type="submit" className="btn-sky" disabled={loading}>
  {loading ? 'Creating account...' : 'Sign Up'}
  </button>
+ <SlowServerNotice waitStage={waitStage} />
+ </div>
  </form>
 
  <p className="mt-6 text-center text-sm sm:text-base text-text-secondary">

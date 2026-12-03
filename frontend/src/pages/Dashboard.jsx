@@ -196,17 +196,17 @@ const Dashboard = () => {
 
   return (
     <div className="space-y-6">
-      <header className="mb-8 flex justify-between items-start">
-        <div>
+      <header className="mb-8 flex justify-between items-start gap-3">
+        <div className="min-w-0 flex-1">
           <motion.h1 
-            className="text-3xl md:text-4xl font-bold"
+            className="text-xl sm:text-2xl lg:text-3xl font-semibold tracking-tight truncate"
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
           >
-            Hello {displayName.split(' ')[0]},
+            Hi, {displayName.split(' ')[0]}
           </motion.h1>
           <motion.p 
-            className="text-text-secondary mt-1"
+            className="text-xs sm:text-sm text-text-secondary mt-1"
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.1 }}
@@ -219,7 +219,7 @@ const Dashboard = () => {
           <button 
             onClick={() => fetchDashboardData(true)}
             disabled={refreshing}
-            className="flex items-center gap-1.5 px-3.5 py-2 bg-surface text-text-secondary border border-border-color rounded-xl text-xs font-bold transition-all duration-200 hover:scale-[1.02] shadow-2xs hover:shadow-md cursor-pointer active:scale-100"
+            className="shrink-0 flex items-center gap-1.5 px-3.5 py-2 bg-surface text-text-secondary border border-border-color rounded-xl text-xs font-bold transition-all duration-200 hover:scale-[1.02] shadow-2xs hover:shadow-md cursor-pointer active:scale-100"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${refreshing ? 'animate-spin' : ''}`} />
             {refreshing ? 'Refreshing...' : 'Refresh'}
