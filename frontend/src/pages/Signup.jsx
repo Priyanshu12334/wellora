@@ -2,19 +2,18 @@ import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { toast } from 'react-toastify';
-import { User, Mail, Lock, HeartPulse } from 'lucide-react';
+import { User, Mail, Lock, HeartPulse, Loader2 } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useSlowServerWait } from '../hooks/useSlowServerWait';
-import SlowServerNotice from '../components/common/SlowServerNotice';
 
 const Signup = () => {
- const [name, setName] = useState('');
- const [email, setEmail] = useState('');
- const [password, setPassword] = useState('');
- const [loading, setLoading] = useState(false);
- const { waitStage, startWait, resetWait } = useSlowServerWait();
- const { signup } = useAuth();
- const navigate = useNavigate();
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [loading, setLoading] = useState(false);
+  const { showConnecting, startWait, resetWait } = useSlowServerWait();
+  const { signup } = useAuth();
+  const navigate = useNavigate();
 
  const handleSubmit = async (e) => {
    e.preventDefault();
@@ -97,20 +96,31 @@ const Signup = () => {
  onChange={(e) => setPassword(e.target.value)}
  />
  </div>
- <div>
- <button type="submit" className="btn-sky" disabled={loading}>
- {loading ? 'Creating account...' : 'Sign Up'}
- </button>
- <SlowServerNotice waitStage={waitStage} />
- </div>
+  <div>
+  <button type="submit" className="btn-sky flex items-center justify-center gap-2" disabled={loading}>
+    {loading ? (
+      <>
+        <Loader2 className="h-5 w-5 animate-spin" />
+        Creating account...
+      </>
+    ) : (
+      'Sign Up'
+    )}
+  </button>
+  {showConnecting && (
+    <p className="mt-3 text-center text-sm text-sky-700 dark:text-sky-300" aria-live="polite">
+      Connecting to server, please wait...
+    </p>
+  )}
+  </div>
  </form>
 
- <p className="mt-6 text-center text-sm sm:text-base text-text-secondary">
- Already have an account?{' '}
- <Link to="/login" className="text-sky-600 dark:text-sky-400 hover:underline font-medium">
- Log in
- </Link>
- </p>
+  <p className="mt-6 text-center text-sm sm:text-base text-text-secondary">
+  Already have an account?{' '}
+  <Link to="/login" className="text-sky-600 dark:text-sky-400 hover:underline font-medium cursor-pointer">
+  Log in
+  </Link>
+  </p>
  </motion.div>
  </div>
  );

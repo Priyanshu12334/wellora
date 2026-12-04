@@ -2,20 +2,19 @@ import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { toast } from 'react-toastify';
-import { Mail, Lock, HeartPulse } from 'lucide-react';
+import { Mail, Lock, HeartPulse, Loader2 } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useSlowServerWait } from '../hooks/useSlowServerWait';
-import SlowServerNotice from '../components/common/SlowServerNotice';
 
 const Login = () => {
- const [email, setEmail] = useState('');
- const [password, setPassword] = useState('');
- const [loading, setLoading] = useState(false);
- const { waitStage, startWait, resetWait } = useSlowServerWait();
- const { login } = useAuth();
- const navigate = useNavigate();
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [loading, setLoading] = useState(false);
+  const { showConnecting, startWait, resetWait } = useSlowServerWait();
+  const { login } = useAuth();
+  const navigate = useNavigate();
 
- const handleSubmit = async (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
     startWait();
@@ -59,58 +58,69 @@ const Login = () => {
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.4 }}
       >
- <div className="text-center mb-8">
- <div className="flex items-center justify-center gap-2 text-sky-600 dark:text-sky-400 mb-4">
- <HeartPulse className="w-8 h-8" />
- </div>
- <h2 className="text-2xl sm:text-3xl font-bold mb-2">Welcome Back</h2>
- <p className="text-sm sm:text-base text-text-secondary">Log in to continue your journey</p>
- </div>
+  <div className="text-center mb-8">
+  <div className="flex items-center justify-center gap-2 text-sky-600 dark:text-sky-400 mb-4">
+  <HeartPulse className="w-8 h-8" />
+  </div>
+  <h2 className="text-2xl sm:text-3xl font-bold mb-2">Welcome Back</h2>
+  <p className="text-sm sm:text-base text-text-secondary">Log in to continue your journey</p>
+  </div>
 
- <form onSubmit={handleSubmit} className="space-y-5">
- <div className="relative">
- <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-text-secondary">
- <Mail className="w-5 h-5" />
- </div>
- <input
- type="email"
- required
- className="input-field pl-11"
- placeholder="Email address"
- value={email}
- onChange={(e) => setEmail(e.target.value)}
- />
- </div>
- <div className="relative">
- <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-text-secondary">
- <Lock className="w-5 h-5" />
- </div>
- <input
- type="password"
- required
- className="input-field pl-11"
- placeholder="Password"
- value={password}
- onChange={(e) => setPassword(e.target.value)}
- />
- </div>
- <div>
- <button type="submit" className="btn-sky" disabled={loading}>
- {loading ? 'Logging in...' : 'Log In'}
- </button>
- <SlowServerNotice waitStage={waitStage} />
- </div>
- </form>
+  <form onSubmit={handleSubmit} className="space-y-5">
+  <div className="relative">
+  <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-text-secondary">
+  <Mail className="w-5 h-5" />
+  </div>
+  <input
+  type="email"
+  required
+  className="input-field pl-11"
+  placeholder="Email address"
+  value={email}
+  onChange={(e) => setEmail(e.target.value)}
+  />
+  </div>
+  <div className="relative">
+  <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-text-secondary">
+  <Lock className="w-5 h-5" />
+  </div>
+  <input
+  type="password"
+  required
+  className="input-field pl-11"
+  placeholder="Password"
+  value={password}
+  onChange={(e) => setPassword(e.target.value)}
+  />
+  </div>
+  <div>
+  <button type="submit" className="btn-sky flex items-center justify-center gap-2" disabled={loading}>
+    {loading ? (
+      <>
+        <Loader2 className="h-5 w-5 animate-spin" />
+        Logging in...
+      </>
+    ) : (
+      'Log In'
+    )}
+  </button>
+  {showConnecting && (
+    <p className="mt-3 text-center text-sm text-sky-700 dark:text-sky-300" aria-live="polite">
+      Connecting to server, please wait...
+    </p>
+  )}
+  </div>
+  </form>
 
- <p className="mt-6 text-center text-sm sm:text-base text-text-secondary">
- Don't have an account?{' '}
- <Link to="/signup" className="text-sky-600 dark:text-sky-400 hover:underline font-medium">
- Sign up
- </Link>
- </p>
- </motion.div>
- </div>
- );
+  <p className="mt-6 text-center text-sm sm:text-base text-text-secondary">
+  Don't have an account?{' '}
+  <Link to="/signup" className="text-sky-600 dark:text-sky-400 hover:underline font-medium cursor-pointer">
+  Sign up
+  </Link>
+  </p>
+  </motion.div>
+  </div>
+  );
 };
 
 export default Login;

@@ -242,7 +242,7 @@ const Sleep = () => {
           <div className="pt-3 border-t border-indigo-300/30 flex justify-between items-center">
             <span className="text-sm text-indigo-100 font-medium">Daily Wellness Score Contribution</span>
             {/* Animated score — counts up smoothly after log */}
-            <span className="text-lg font-bold text-white bg-white/20 px-3 py-0.5 rounded-lg tabular-nums transition-all duration-300">
+            <span className="text-base sm:text-lg font-bold text-white bg-white/20 px-3 py-0.5 rounded-lg tabular-nums transition-all duration-300 whitespace-nowrap shrink-0">
               {animatedScore} / 40
             </span>
           </div>

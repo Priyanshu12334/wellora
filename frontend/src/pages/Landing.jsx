@@ -86,13 +86,13 @@ const Landing = () => {
         <div className="flex items-center gap-3 sm:gap-4">
           <Link 
             to="/login" 
-            className="px-4 py-2 sm:px-6 sm:py-2.5 text-sm sm:text-base rounded-xl text-white/90 hover:text-white hover:bg-white/10 transition-all font-medium"
+            className="px-4 py-2 sm:px-6 sm:py-2.5 text-sm sm:text-base rounded-xl text-white/90 hover:text-white hover:bg-white/10 transition-all font-medium cursor-pointer"
           >
             Log In
           </Link>
           <Link 
             to="/signup" 
-            className="px-4 py-2 sm:px-6 sm:py-2.5 text-sm sm:text-base rounded-xl bg-white/20 hover:bg-white/10 text-white shadow-lg shadow-sky-500/20 transition-all font-medium"
+            className="px-4 py-2 sm:px-6 sm:py-2.5 text-sm sm:text-base rounded-xl bg-white/20 hover:bg-white/10 text-white shadow-lg shadow-sky-500/20 transition-all font-medium cursor-pointer"
           >
             Sign Up
           </Link>

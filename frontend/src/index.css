@@ -96,7 +96,7 @@
   }
   
   .btn-sky {
-    @apply w-full py-3 px-4 bg-sky-600 hover:bg-sky-500 text-white font-medium rounded-xl shadow-lg shadow-sky-500/30 transition-all duration-200 transform hover:-translate-y-1 active:translate-y-0;
+    @apply w-full py-3 px-4 bg-sky-600 hover:bg-sky-500 text-white font-medium rounded-xl shadow-lg shadow-sky-500/30 transition-all duration-200 transform hover:-translate-y-1 active:translate-y-0 cursor-pointer;
   }
 
   .nav-item {
