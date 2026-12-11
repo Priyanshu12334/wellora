@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
+import { Analytics as VercelAnalytics } from '@vercel/analytics/react';
 import { useAuth } from './context/AuthContext';
 import Layout from './components/Layout';
 import { ProtectedRoute } from './components/ProtectedRoute';
@@ -24,10 +25,11 @@ import 'react-toastify/dist/ReactToastify.css';
 function App() {
  const { user } = useAuth();
 
- return (
- <>
- <ToastContainer position="top-center" autoClose={3000} hideProgressBar />
- <Routes>
+  return (
+  <>
+  <VercelAnalytics />
+  <ToastContainer position="top-center" autoClose={3000} hideProgressBar />
+  <Routes>
   <Route path="/" element={user && user.onboardingCompleted ? <Navigate to="/dashboard" /> : <Landing />} />
   <Route path="/login" element={user && user.onboardingCompleted ? <Navigate to="/dashboard" /> : <Login />} />
   <Route path="/signup" element={user && user.onboardingCompleted ? <Navigate to="/dashboard" /> : <Signup />} />
