@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Send, User, Sparkles, Loader2, Trash2, RotateCcw } from 'lucide-react';
+import { Send, User, Sparkles, Loader2, RotateCcw } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import api from '../utils/api';
 import { useData, calculateHealthScore } from '../context/DataContext';
@@ -31,18 +31,6 @@ const AIChat = () => {
     document.title = "AI Health Assistant";
     fetchHistory();
   }, []);
-
-  const deleteMessage = async (dbId) => {
-    if (!dbId) return;
-    if (!window.confirm("Delete this message?")) return;
-    try {
-      await api.delete(`/ai/chat/${dbId}`);
-      toast.success('Message deleted');
-      fetchHistory();
-    } catch (error) {
-      toast.error('Failed to delete message');
-    }
-  };
 
   const clearHistory = async () => {
     if (!window.confirm("Delete all AI conversations?")) return;
@@ -143,7 +131,7 @@ const AIChat = () => {
         {messages.length > 0 && (
           <button 
             onClick={clearHistory} 
-            className="flex items-center gap-1.5 px-3 py-1.5 bg-surface text-text-secondary hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-950/30 rounded-xl text-xs font-semibold transition-all duration-200 cursor-pointer border border-border-color"
+            className="flex items-center gap-1.5 px-3 py-1.5 bg-surface text-text-secondary hover:bg-red-50 hover:text-red-600 hover:border-red-200 rounded-xl text-xs font-semibold transition-colors duration-200 cursor-pointer border border-border-color"
           >
             <RotateCcw className="w-3.5 h-3.5" /> Clear Chat
           </button>
@@ -200,15 +188,6 @@ const AIChat = () => {
                   </div>
                 )}
 
-                {msg.dbId && (
-                  <button 
-                    onClick={() => deleteMessage(msg.dbId)} 
-                    className="opacity-0 group-hover:opacity-100 self-center p-1.5 text-text-secondary hover:text-red-500 transition-all duration-200 shrink-0"
-                    title="Delete message"
-                  >
-                    <Trash2 className="w-4 h-4" />
-                  </button>
-                )}
               </motion.div>
             );
           })}

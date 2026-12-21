@@ -160,7 +160,7 @@ const MedicalReports = () => {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 pb-24 md:pb-6">
       <header className="mb-4">
         <h1 className="text-lg sm:text-2xl md:text-4xl font-bold flex items-center gap-2">
           <FileText className="text-red-800 w-5 h-5 sm:w-8 sm:h-8 md:w-10 md:h-10 shrink-0" />
@@ -185,10 +185,10 @@ const MedicalReports = () => {
         
         {/* Sidebar/List Section */}
         <div className="md:col-span-1 space-y-4">
-          <div className="glass-card p-4 flex flex-col h-[500px]">
+          <div className="glass-card p-4 flex flex-col h-auto md:h-[500px]">
             <div className="flex items-center justify-between mb-4">
               <h2 className="font-bold text-lg text-text-sky">History</h2>
-              <span className="flex items-center gap-1.5 px-3 py-1.5 bg-sky-50 dark:bg-sky-900/20 text-sky-600 dark:text-sky-400 rounded-full text-xs font-bold">
+              <span className="flex items-center gap-1.5 px-3 py-1.5 bg-sky-100 text-sky-800 border border-sky-200 rounded-full text-xs font-bold">
                 All Reports
               </span>
             </div>
@@ -307,7 +307,7 @@ const MedicalReports = () => {
                     <button
                       type="button"
                       onClick={() => fileInputRef.current?.click()}
-                      className="px-3 py-1.5 bg-sky-50 dark:bg-sky-900/20 text-sky-600 dark:text-sky-400 rounded-full text-xs font-bold hover:bg-sky-100 dark:hover:bg-sky-900/30 transition-colors cursor-pointer"
+                      className="px-3 py-1.5 bg-sky-100 text-sky-800 border border-sky-200 rounded-full text-xs font-bold hover:bg-sky-200 transition-colors cursor-pointer"
                     >
                       + Upload New Report
                     </button>
@@ -349,13 +349,16 @@ const MedicalReports = () => {
                           {selectedReport.analysis.healthSummary.detected?.length > 0 && (
                             <div>
                               <span className="font-semibold text-text-sky text-sm">Detected:</span>
-                              <ul className="list-disc list-inside pl-2 mt-1 text-sm space-y-0.5">
+                              <ul className="mt-2 flex flex-wrap gap-2 text-sm">
                                 {selectedReport.analysis.healthSummary.detected.map((d, idx) => {
                                   const lower = d.toLowerCase();
                                   const isNormal = lower.includes('normal') || lower.includes('none') || lower.includes('no abnormal') || lower.includes('within range');
-                                  const textColor = isNormal ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400';
+                                  const isHighFever = lower.includes('high fever');
+                                  const badgeColor = isNormal
+                                    ? 'bg-emerald-100 text-emerald-800 border border-emerald-200'
+                                    : 'bg-red-100 text-red-700 border border-red-200';
                                   return (
-                                    <li key={idx} className={`${textColor} font-medium`}>
+                                    <li key={idx} className={`inline-flex items-center rounded-full px-3 py-1 font-semibold ${isHighFever ? 'bg-red-100 text-red-700 border border-red-200' : badgeColor}`}>
                                       {d}
                                     </li>
                                   );
@@ -364,22 +367,22 @@ const MedicalReports = () => {
                             </div>
                           )}
                           {selectedReport.analysis.healthSummary.overallRisk && (
-                            <div className="flex items-center gap-2 text-sm">
+                            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
                               <span className="font-semibold text-text-sky">Overall Risk:</span>
-                              <span className={`font-semibold capitalize ${
+                              <span className={`inline-flex items-center rounded-full px-3 py-1 font-semibold capitalize ${
                                 ['high', 'critical'].includes(selectedReport.analysis.healthSummary.overallRisk.toLowerCase())
-                                  ? 'text-rose-600 dark:text-rose-400'
+                                  ? 'bg-red-100 text-red-700 border border-red-200'
                                   : selectedReport.analysis.healthSummary.overallRisk.toLowerCase() === 'moderate'
-                                  ? 'text-[#F59E0B] dark:text-amber-400'
-                                  : 'text-emerald-600 dark:text-emerald-400'
+                                  ? 'bg-amber-100 text-amber-800 border border-amber-200 font-semibold'
+                                  : 'bg-emerald-100 text-emerald-800 border border-emerald-200'
                               }`}>
                                 {selectedReport.analysis.healthSummary.overallRisk}
                               </span>
                             </div>
                           )}
                           {selectedReport.analysis.healthSummary.recommendedAction && (
-                            <div className="text-sm">
-                              <span className="font-semibold text-text-sky">Recommended Action:</span>{' '}
+                            <div className="flex flex-wrap items-start gap-x-2 gap-y-1 text-sm">
+                              <span className="font-semibold text-text-sky">Recommended Action:</span>
                               <span className="text-text-secondary">{selectedReport.analysis.healthSummary.recommendedAction}</span>
                             </div>
                           )}
@@ -400,20 +403,54 @@ const MedicalReports = () => {
                     </div>
 
                     {/* Parameters Table */}
-                    <div>
+                    <div className="mb-2">
                       <h3 className="font-bold text-lg text-text-sky mb-3 flex items-center gap-2">
                         <span className="w-1.5 h-6 bg-sky-500 rounded-full inline-block"></span>
                         Extracted Parameters
                       </h3>
                       {selectedReport.analysis?.abnormalValues?.length > 0 ? (
-                        <div className="overflow-x-auto border border-border-color rounded-xl">
+                        <>
+                        <div className="space-y-3 md:hidden">
+                          {selectedReport.analysis.abnormalValues.map((row, idx) => (
+                            <article key={idx} className="rounded-xl border border-border-color bg-surface p-4 space-y-2.5">
+                              <div className="flex items-start justify-between gap-3">
+                                <div className="min-w-0">
+                                  <p className="text-xs font-semibold uppercase tracking-wide text-text-secondary">Parameter</p>
+                                  <p className="mt-1 font-semibold text-text-sky break-words">{row.parameter}</p>
+                                </div>
+                                <div className="shrink-0">
+                                  <span className={`mt-1 px-2.5 py-1 rounded-full text-xs font-semibold inline-block capitalize ${
+                                    row.status?.toLowerCase() === 'high'
+                                      ? 'bg-red-100 text-red-700 border border-red-200'
+                                      : row.status?.toLowerCase() === 'low'
+                                      ? 'bg-orange-100 text-orange-800 border border-orange-200'
+                                      : 'bg-emerald-100 text-emerald-800 border border-emerald-200'
+                                  }`}>
+                                    {row.status}
+                                  </span>
+                                </div>
+                              </div>
+                              <div className="grid grid-cols-2 gap-4 border-t border-border-color pt-2.5">
+                                <div className="min-w-0">
+                                  <p className="text-xs font-semibold uppercase tracking-wide text-text-secondary">Value</p>
+                                  <p className="mt-1 text-sm text-text-secondary font-mono break-words">{row.value}</p>
+                                </div>
+                                <div className="min-w-0">
+                                  <p className="text-xs font-semibold tracking-wide text-text-secondary">Explanation</p>
+                                  <p className="mt-1 text-sm text-text-secondary leading-relaxed break-words">{row.explanation || 'Within reference range'}</p>
+                                </div>
+                              </div>
+                            </article>
+                          ))}
+                        </div>
+                        <div className="hidden md:block overflow-x-auto border border-border-color rounded-xl">
                           <table className="w-full text-left border-collapse text-sm">
                             <thead>
                               <tr className="bg-surface border-b border-border-color text-text-sky font-semibold">
                                 <th className="p-3">Parameter</th>
                                 <th className="p-3">Value</th>
                                 <th className="p-3">Status</th>
-                                <th className="p-3">AI Explanation</th>
+                                <th className="p-3">Explanation</th>
                               </tr>
                             </thead>
                             <tbody>
@@ -422,12 +459,12 @@ const MedicalReports = () => {
                                   <td className="p-3 font-medium text-text-sky">{row.parameter}</td>
                                   <td className="p-3 text-text-secondary font-mono">{row.value}</td>
                                   <td className="p-3">
-                                    <span className={`px-2.5 py-1 rounded-full text-xs font-bold inline-block capitalize ${
+                                    <span className={`px-2.5 py-1 rounded-full text-xs font-semibold inline-block capitalize ${
                                       row.status?.toLowerCase() === 'high' 
-                                        ? 'bg-rose-100 text-rose-700 dark:bg-rose-950/20 dark:text-rose-400'
+                                        ? 'bg-red-100 text-red-700 border border-red-200'
                                         : row.status?.toLowerCase() === 'low'
-                                        ? 'bg-orange-100 text-orange-700 dark:bg-orange-950/20 dark:text-orange-400'
-                                        : 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/20 dark:text-emerald-400'
+                                        ? 'bg-orange-100 text-orange-800 border border-orange-200'
+                                        : 'bg-emerald-100 text-emerald-800 border border-emerald-200'
                                     }`}>
                                       {row.status}
                                     </span>
@@ -438,6 +475,7 @@ const MedicalReports = () => {
                             </tbody>
                           </table>
                         </div>
+                        </>
                       ) : (
                         <div className="p-4 bg-emerald-50 dark:bg-emerald-950/10 border border-emerald-100 dark:border-emerald-950/20 rounded-xl text-center">
                           <p className="text-sm text-emerald-700 dark:text-emerald-400 font-medium">
@@ -472,7 +510,7 @@ const MedicalReports = () => {
                 {/* Disclaimer */}
                 <div className="mt-8 pt-4 border-t border-border-color text-center">
                   <p className="text-xs text-text-secondary italic leading-relaxed">
-                    "This AI-generated summary is for informational purposes only and is not a medical diagnosis."
+                    This AI-generated summary is for informational purposes only and is not a medical diagnosis.
                   </p>
                 </div>
               </motion.div>
