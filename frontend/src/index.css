@@ -1,7 +1,11 @@
 @import "tailwindcss";
+@import "@fontsource/roboto/400.css";
+@import "@fontsource/roboto/500.css";
+@import "@fontsource/roboto/700.css";
+@import "@fontsource/roboto/800.css";
 
 @theme {
-  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Roboto', ui-sans-serif, system-ui, sans-serif;
   
   --color-background: var(--bg-background);
   --color-card: var(--bg-card);
@@ -34,7 +38,7 @@
 
   body {
     @apply bg-background text-text-sky transition-colors duration-300 font-sans antialiased;
-    font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    font-family: 'Roboto', ui-sans-serif, system-ui, sans-serif;
     font-weight: 500;
     font-synthesis: none;
     font-feature-settings: "cv11", "ss01";
@@ -47,7 +51,7 @@
   input,
   select,
   textarea {
-    font-family: inherit;
+    font-family: 'Roboto', ui-sans-serif, system-ui, sans-serif !important;
   }
 
   h1,
@@ -268,12 +272,18 @@
 }
 
 .landing-hero-background > h1 {
-  margin-bottom: 8px !important;
-  font-weight: 700 !important;
-  letter-spacing: -0.025em;
+  margin-bottom: 6px !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.02em;
 }
 
-.landing-hero-background > h1 + p {
+.landing-hero-background > h2 {
+  margin-bottom: 8px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.01em;
+}
+
+.landing-hero-background > h2 + p {
   margin-top: 0 !important;
   margin-block-start: 0 !important;
 }
@@ -282,21 +292,14 @@
   content: '';
   position: absolute;
   z-index: -1;
-  top: -8rem;
+  top: 0;
   left: calc(50% - 50vw - 1px);
   right: calc(50% - 50vw - 1px);
-  height: calc(100% + 14rem);
+  bottom: 0;
   pointer-events: none;
   background:
-    radial-gradient(ellipse at 50% 38%, rgba(255, 255, 255, 0.32) 0%, rgba(255, 255, 255, 0) 48%),
-    linear-gradient(180deg, #1677C9 0%, #3B91D5 38%, #72B8E8 68%, #FFFFFF 100%);
-}
-
-@media (min-width: 768px) {
-  .landing-hero-background::before {
-    top: -10rem;
-    height: calc(100% + 16rem);
-  }
+    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.225) 0%, transparent 60%),
+    linear-gradient(180deg, #1878C9 0%, #4A9BDA 55%, #EAF3FF 85%, #EAF3FF 100%);
 }
 
 /* Custom Scrollbar */
@@ -309,6 +312,14 @@
 ::-webkit-scrollbar-thumb {
   background: var(--border-base);
   border-radius: 10px;
+}
+
+.landing-no-scrollbar {
+  scrollbar-width: none;
+}
+.landing-no-scrollbar::-webkit-scrollbar {
+  display: none;
+  width: 0;
 }
 
 @layer base {

@@ -1,0 +1,546 @@
+{
+  "batch": 2,
+  "range": "ids 31-60 (Vegetables)",
+  "verified": [
+    {
+      "id": 31,
+      "name": "Potato",
+      "old": {
+        "calories": "77",
+        "protein": "2g",
+        "carbs": "17g",
+        "fats": "0.1g"
+      },
+      "new": {
+        "calories": 70,
+        "protein": "1.5g",
+        "carbs": "14.9g",
+        "fats": "0.2g"
+      },
+      "source": "IFCT 2017 ICMR-NIN F006 - Potato, brown skin, big (aloo) (per 100g)",
+      "changed": true
+    },
+    {
+      "id": 32,
+      "name": "Tomato",
+      "old": {
+        "calories": "18",
+        "protein": "0.9g",
+        "carbs": "3.9g",
+        "fats": "0.2g"
+      },
+      "new": {
+        "calories": 20,
+        "protein": "0.9g",
+        "carbs": "2.7g",
+        "fats": "0.5g"
+      },
+      "source": "IFCT 2017 ICMR-NIN D076 - Tomato, ripe, local (tamatar) (per 100g)",
+      "changed": true
+    },
+    {
+      "id": 33,
+      "name": "Onion",
+      "old": {
+        "calories": "40",
+        "protein": "1.1g",
+        "carbs": "9.3g",
+        "fats": "0.1g"
+      },
+      "new": {
+        "calories": 48,
+        "protein": "1.5g",
+        "carbs": "9.6g",
+        "fats": "0.2g"
+      },
+      "source": "IFCT 2017 ICMR-NIN G017 - Onion, big (pyaaz) (per 100g)",
+      "changed": true
+    },
+    {
+      "id": 34,
+      "name": "Carrot",
+      "old": {
+        "calories": "41",
+        "protein": "0.9g",
+        "carbs": "9.6g",
+        "fats": "0.2g"
+      },
+      "new": {
+        "calories": 33,
+        "protein": "1.0g",
+        "carbs": "5.6g",
+        "fats": "0.5g"
+      },
+      "source": "IFCT 2017 ICMR-NIN F002 - Carrot, orange (gajar) (per 100g)",
+      "changed": true
+    },
+    {
+      "id": 35,
+      "name": "Spinach",
+      "old": {
+        "calories": "23",
+        "protein": "2.9g",
+        "carbs": "3.6g",
+        "fats": "0.4g"
+      },
+      "new": {
+        "calories": 24,
+        "protein": "2.1g",
+        "carbs": "2.1g",
+        "fats": "0.6g"
+      },
+      "source": "IFCT 2017 ICMR-NIN C033 - Spinach, raw (palak) (per 100g)",
+      "changed": true
+    },
+    {
+      "id": 36,
+      "name": "Cauliflower",
+      "old": {
+        "calories": "25",
+        "protein": "1.9g",
+        "carbs": "5g",
+        "fats": "0.3g"
+      },
+      "new": {
+        "calories": 23,
+        "protein": "2.2g",
+        "carbs": "2.0g",
+        "fats": "0.4g"
+      },
+      "source": "IFCT 2017 ICMR-NIN D036 - Cauliflower (phool gobhi) (per 100g)",
+      "changed": true
+    },
+    {
+      "id": 37,
+      "name": "Broccoli",
+      "old": {
+        "calories": "34",
+        "protein": "2.8g",
+        "carbs": "6.6g",
+        "fats": "0.4g"
+      },
+      "new": {
+        "calories": 34,
+        "protein": "2.8g",
+        "carbs": "6.6g",
+        "fats": "0.4g"
+      },
+      "source": "USDA FoodData Central - Broccoli, raw (per 100g)",
+      "changed": false
+    },
+    {
+      "id": 38,
+      "name": "Cabbage",
+      "old": {
+        "calories": "25",
+        "protein": "1.3g",
+        "carbs": "5.8g",
+        "fats": "0.1g"
+      },
+      "new": {
+        "calories": 22,
+        "protein": "1.4g",
+        "carbs": "3.3g",
+        "fats": "0.1g"
+      },
+      "source": "IFCT 2017 ICMR-NIN C015 - Cabbage, green (patta gobhi) (per 100g)",
+      "changed": true
+    },
+    {
+      "id": 39,
+      "name": "Green Peas",
+      "old": {
+        "calories": "81",
+        "protein": "5.4g",
+        "carbs": "14.4g",
+        "fats": "0.4g"
+      },
+      "new": {
+        "calories": 81,
+        "protein": "7.2g",
+        "carbs": "11.9g",
+        "fats": "0.1g"
+      },
+      "source": "IFCT 2017 ICMR-NIN D061 - Green Peas, fresh (matar) (per 100g)",
+      "changed": true
+    },
+    {
+      "id": 40,
+      "name": "Cucumber",
+      "old": {
+        "calories": "15",
+        "protein": "0.7g",
+        "carbs": "3.6g",
+        "fats": "0.1g"
+      },
+      "new": {
+        "calories": 20,
+        "protein": "0.7g",
+        "carbs": "3.5g",
+        "fats": "0.2g"
+      },
+      "source": "IFCT 2017 ICMR-NIN D043 - Cucumber, green, elongate (kheera) (per 100g)",
+      "changed": true
+    },
+    {
+      "id": 41,
+      "name": "Capsicum",
+      "old": {
+        "calories": "20",
+        "protein": "0.9g",
+        "carbs": "4.6g",
+        "fats": "0.2g"
+      },
+      "new": {
+        "calories": 16,
+        "protein": "1.1g",
+        "carbs": "1.8g",
+        "fats": "0.3g"
+      },
+      "source": "IFCT 2017 ICMR-NIN D033 - Capsicum, green (shimla mirch) (per 100g)",
+      "changed": true
+    },
+    {
+      "id": 42,
+      "name": "Beetroot",
+      "old": {
+        "calories": "43",
+        "protein": "1.6g",
+        "carbs": "9.6g",
+        "fats": "0.2g"
+      },
+      "new": {
+        "calories": 36,
+        "protein": "2.0g",
+        "carbs": "6.2g",
+        "fats": "0.1g"
+      },
+      "source": "IFCT 2017 ICMR-NIN F001 - Beet root (chukandar) (per 100g)",
+      "changed": true
+    },
+    {
+      "id": 43,
+      "name": "Garlic",
+      "old": {
+        "calories": "149",
+        "protein": "6.4g",
+        "carbs": "33g",
+        "fats": "0.5g"
+      },
+      "new": {
+        "calories": 124,
+        "protein": "6.9g",
+        "carbs": "21.9g",
+        "fats": "0.2g"
+      },
+      "source": "IFCT 2017 ICMR-NIN G011 - Garlic, big clove (lehsun) (per 100g)",
+      "changed": true
+    },
+    {
+      "id": 44,
+      "name": "Ginger",
+      "old": {
+        "calories": "80",
+        "protein": "1.8g",
+        "carbs": "17.8g",
+        "fats": "0.8g"
+      },
+      "new": {
+        "calories": 80,
+        "protein": "1.8g",
+        "carbs": "17.8g",
+        "fats": "0.8g"
+      },
+      "source": "USDA FoodData Central - Ginger, raw (per 100g)",
+      "changed": false
+    },
+    {
+      "id": 45,
+      "name": "Mushroom",
+      "old": {
+        "calories": "22",
+        "protein": "3.1g",
+        "carbs": "3.3g",
+        "fats": "0.3g"
+      },
+      "new": {
+        "calories": 27,
+        "protein": "3.7g",
+        "carbs": "2.0g",
+        "fats": "0.4g"
+      },
+      "source": "IFCT 2017 ICMR-NIN J001 - Button mushroom, fresh (per 100g)",
+      "changed": true
+    },
+    {
+      "id": 46,
+      "name": "Ladies Finger",
+      "old": {
+        "calories": "33",
+        "protein": "1.9g",
+        "carbs": "7.5g",
+        "fats": "0.2g"
+      },
+      "new": {
+        "calories": 27,
+        "protein": "2.1g",
+        "carbs": "3.6g",
+        "fats": "0.2g"
+      },
+      "source": "IFCT 2017 ICMR-NIN D056 - Ladies finger (bhindi, okra) (per 100g)",
+      "changed": true
+    },
+    {
+      "id": 47,
+      "name": "Eggplant",
+      "old": {
+        "calories": "25",
+        "protein": "1g",
+        "carbs": "6g",
+        "fats": "0.2g"
+      },
+      "new": {
+        "calories": 25,
+        "protein": "1.5g",
+        "carbs": "3.5g",
+        "fats": "0.3g"
+      },
+      "source": "IFCT 2017 ICMR-NIN D031 - Brinjal, all varieties (baingan) (per 100g)",
+      "changed": true
+    },
+    {
+      "id": 48,
+      "name": "Bottle Gourd",
+      "old": {
+        "calories": "15",
+        "protein": "0.6g",
+        "carbs": "3.4g",
+        "fats": "0.1g"
+      },
+      "new": {
+        "calories": 11,
+        "protein": "0.5g",
+        "carbs": "1.7g",
+        "fats": "0.1g"
+      },
+      "source": "IFCT 2017 ICMR-NIN D007 - Bottle gourd, elongate, pale green (lauki) (per 100g)",
+      "changed": true
+    },
+    {
+      "id": 49,
+      "name": "Pumpkin",
+      "old": {
+        "calories": "26",
+        "protein": "1g",
+        "carbs": "6.5g",
+        "fats": "0.1g"
+      },
+      "new": {
+        "calories": 26,
+        "protein": "1g",
+        "carbs": "6.5g",
+        "fats": "0.1g"
+      },
+      "source": "USDA FoodData Central - Pumpkin, raw (per 100g)",
+      "changed": false
+    },
+    {
+      "id": 50,
+      "name": "Radish",
+      "old": {
+        "calories": "16",
+        "protein": "0.7g",
+        "carbs": "3.4g",
+        "fats": "0.1g"
+      },
+      "new": {
+        "calories": 32,
+        "protein": "0.8g",
+        "carbs": "6.6g",
+        "fats": "0.2g"
+      },
+      "source": "IFCT 2017 ICMR-NIN F010 - Radish, elongate, white skin (mooli) (per 100g)",
+      "changed": true
+    },
+    {
+      "id": 51,
+      "name": "Sweet Potato",
+      "old": {
+        "calories": "86",
+        "protein": "1.6g",
+        "carbs": "20.1g",
+        "fats": "0.1g"
+      },
+      "new": {
+        "calories": 109,
+        "protein": "1.3g",
+        "carbs": "24.3g",
+        "fats": "0.3g"
+      },
+      "source": "IFCT 2017 ICMR-NIN - Sweet potato, brown skin (shakarkand) (per 100g)",
+      "changed": true
+    },
+    {
+      "id": 52,
+      "name": "Bitter Gourd",
+      "old": {
+        "calories": "17",
+        "protein": "1g",
+        "carbs": "3.7g",
+        "fats": "0.2g"
+      },
+      "new": {
+        "calories": 21,
+        "protein": "1.4g",
+        "carbs": "2.8g",
+        "fats": "0.2g"
+      },
+      "source": "IFCT 2017 ICMR-NIN D005 - Bitter gourd, short (karela) (per 100g)",
+      "changed": true
+    },
+    {
+      "id": 53,
+      "name": "Fenugreek Leaves",
+      "old": {
+        "calories": "49",
+        "protein": "4.4g",
+        "carbs": "6g",
+        "fats": "0.9g"
+      },
+      "new": {
+        "calories": 34,
+        "protein": "3.7g",
+        "carbs": "2.2g",
+        "fats": "0.8g"
+      },
+      "source": "IFCT 2017 ICMR-NIN C020 - Fenugreek leaves, raw (methi) (per 100g)",
+      "changed": true
+    },
+    {
+      "id": 54,
+      "name": "Coriander Leaves",
+      "old": {
+        "calories": "23",
+        "protein": "2.1g",
+        "carbs": "3.7g",
+        "fats": "0.5g"
+      },
+      "new": {
+        "calories": 31,
+        "protein": "3.5g",
+        "carbs": "1.9g",
+        "fats": "0.7g"
+      },
+      "source": "IFCT 2017 ICMR-NIN G009 - Coriander leaves (per 100g)",
+      "changed": true
+    },
+    {
+      "id": 55,
+      "name": "Mint Leaves",
+      "old": {
+        "calories": "44",
+        "protein": "3.2g",
+        "carbs": "8.4g",
+        "fats": "0.6g"
+      },
+      "new": {
+        "calories": 37,
+        "protein": "4.7g",
+        "carbs": "2.4g",
+        "fats": "2.2g"
+      },
+      "source": "IFCT 2017 ICMR-NIN G016 - Mint leaves (pudina) (per 100g)",
+      "changed": true
+    },
+    {
+      "id": 56,
+      "name": "Curry Leaves",
+      "old": {
+        "calories": "108",
+        "protein": "6g",
+        "carbs": "18.7g",
+        "fats": "1g"
+      },
+      "new": {
+        "calories": 64,
+        "protein": "7.4g",
+        "carbs": "4.5g",
+        "fats": "1.1g"
+      },
+      "source": "IFCT 2017 ICMR-NIN G010 - Curry leaves (kadi patta) (per 100g)",
+      "changed": true
+    },
+    {
+      "id": 57,
+      "name": "Asparagus",
+      "old": {
+        "calories": "20",
+        "protein": "2.2g",
+        "carbs": "3.9g",
+        "fats": "0.1g"
+      },
+      "new": {
+        "calories": 20,
+        "protein": "2.2g",
+        "carbs": "3.9g",
+        "fats": "0.1g"
+      },
+      "source": "USDA FoodData Central - Asparagus, raw (per 100g)",
+      "changed": false
+    },
+    {
+      "id": 58,
+      "name": "Celery",
+      "old": {
+        "calories": "16",
+        "protein": "0.7g",
+        "carbs": "3g",
+        "fats": "0.2g"
+      },
+      "new": {
+        "calories": 16,
+        "protein": "0.7g",
+        "carbs": "3g",
+        "fats": "0.2g"
+      },
+      "source": "USDA FoodData Central - Celery, raw (per 100g)",
+      "changed": false
+    },
+    {
+      "id": 59,
+      "name": "Zucchini",
+      "old": {
+        "calories": "17",
+        "protein": "1.2g",
+        "carbs": "3.1g",
+        "fats": "0.3g"
+      },
+      "new": {
+        "calories": 17,
+        "protein": "1.2g",
+        "carbs": "3.1g",
+        "fats": "0.3g"
+      },
+      "source": "USDA FoodData Central - Zucchini, raw (per 100g)",
+      "changed": false
+    },
+    {
+      "id": 60,
+      "name": "Spring Onion",
+      "old": {
+        "calories": "32",
+        "protein": "1.8g",
+        "carbs": "7.3g",
+        "fats": "0.2g"
+      },
+      "new": {
+        "calories": 32,
+        "protein": "1.8g",
+        "carbs": "7.3g",
+        "fats": "0.2g"
+      },
+      "source": "USDA FoodData Central - Spring onions, raw (per 100g)",
+      "changed": false
+    }
+  ]
+}

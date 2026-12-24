@@ -72,13 +72,19 @@ const Landing = () => {
     }
   }, [openFaq]);
 
+  useEffect(() => {
+    document.documentElement.classList.add('landing-no-scrollbar');
+    return () => document.documentElement.classList.remove('landing-no-scrollbar');
+  }, []);
+
   return (
     <div className="wellora-landing min-h-screen bg-background text-text-sky flex flex-col relative overflow-x-hidden">
       {/* Background blobs for premium feel */}
       <div className="absolute top-0 left-1/4 w-96 h-96 bg-sky-200/40 dark:bg-sky-900/10 rounded-full blur-3xl -z-10 pointer-events-none" />
       <div className="absolute bottom-10 right-1/4 w-96 h-96 bg-indigo-200/30 dark:bg-indigo-950/10 rounded-full blur-3xl -z-10 pointer-events-none" />
 
-      <header className="relative z-20 w-full max-w-6xl mx-auto px-3 py-6 flex justify-between items-center">
+      <section className="landing-hero-background w-full z-10 relative">
+        <header className="relative z-20 w-full max-w-6xl mx-auto px-3 py-6 flex justify-between items-center">
         <div className="flex items-center gap-2.5 text-white">
           <HeartPulse className="w-7 h-7 sm:w-8 sm:h-8 shrink-0 animate-pulse" />
           <span className="text-2xl font-bold tracking-tight">Wellora</span>
@@ -99,40 +105,37 @@ const Landing = () => {
         </div>
       </header>
 
-      <main className="flex-1 w-full max-w-6xl mx-auto px-6 py-10 md:py-16 flex flex-col items-center justify-center z-10">
+      <main className="flex-1 w-full max-w-6xl mx-auto px-6 flex flex-col items-center justify-center pt-0">
         <motion.div
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="landing-hero-background text-center flex flex-col items-center max-w-3xl mx-auto space-y-6 md:space-y-8"
+          className="text-center flex flex-col items-center max-w-3xl mx-auto space-y-4 md:space-y-6 pt-10 sm:pt-14"
         >
-          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight text-white leading-[1.15] text-balance">
-            <span className="text-[#DCEEFF]">Your Personal</span> <br className="hidden sm:inline" />
-            <span className="inline sm:block sm:-mt-[10px] text-white">
-              AI Health Companion
-            </span>
+          <h1 className="text-[32px] sm:text-[40px] md:text-[48px] lg:text-[56px] xl:text-[56px] font-800 tracking-tight text-white leading-[1.1] text-balance">
+            AI-Powered Health &amp; Wellness Platform
           </h1>
-          
-          <p className="text-base sm:text-lg md:text-lg font-bold text-white leading-relaxed max-w-2xl mx-auto px-2">
-            Track daily wellness with personalized nutrition insights, AI health assistance, and medical report simplification.
+
+          <p className="text-base sm:text-lg font-400 text-white leading-relaxed max-w-2xl mx-auto px-2">
+            Track food, sleep, hydration and mood, and understand your medical reports
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 w-full max-w-md sm:max-w-none justify-center items-stretch sm:items-center pt-2">
             <Link 
               to="/signup" 
-              className="px-8 py-3.5 sm:py-4 bg-sky-600 hover:bg-sky-500 text-white rounded-xl shadow-lg shadow-sky-500/30 hover:shadow-sky-500/40 font-semibold text-center transition-all transform hover:-translate-y-0.5 active:translate-y-0 text-sm sm:text-base"
+              className="px-6 py-2.5 sm:py-3 bg-sky-600 hover:bg-sky-500 text-white rounded-xl shadow-lg shadow-sky-500/30 hover:shadow-sky-500/40 font-semibold text-center transition-all transform hover:-translate-y-0.5 active:translate-y-0 text-xs sm:text-sm"
             >
               Start Your Health Journey
             </Link>
             <a 
               href="#features" 
-              className="px-8 py-3.5 sm:py-4 border border-[#DCEAF7] bg-white hover:bg-white text-[#172554] shadow-sm hover:shadow-md rounded-xl font-semibold text-center transition-all transform hover:-translate-y-0.5 active:translate-y-0 text-sm sm:text-base"
+              className="px-6 py-2.5 sm:py-3 border border-[#DCEAF7] bg-white hover:bg-white text-[#172554] shadow-sm hover:shadow-md rounded-xl font-semibold text-center transition-all transform hover:-translate-y-0.5 active:translate-y-0 text-xs sm:text-sm"
             >
               Learn More
             </a>
           </div>
 
-          <div className="grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:justify-center sm:items-center sm:gap-3 max-w-3xl mx-auto pt-6 sm:pt-8 w-full px-2 sm:px-0">
+          <div className="grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:justify-center sm:items-center sm:gap-3 max-w-3xl mx-auto pt-4 sm:pt-6 w-full px-2 sm:px-0">
             <BenefitBadge label="Daily Wellness Score Tracking" />
             <BenefitBadge label="Nutrition Insights" />
             <BenefitBadge label="AI Health Assistant" />
@@ -142,8 +145,10 @@ const Landing = () => {
             </div>
           </div>
         </motion.div>
+      </main>
+      </section>
 
-        <div id="features" className="pt-24 pb-8 text-center w-full scroll-mt-6">
+      <div id="features" className="relative z-10 pt-16 pb-8 text-center w-full scroll-mt-6">
           <span className="inline-block text-xs sm:text-sm font-semibold tracking-wider text-white uppercase bg-[#0EA5E9] px-4 py-1.5 rounded-full border-0 shadow-[0_6px_16px_rgba(14,165,233,0.25)] hover:shadow-[0_8px_20px_rgba(14,165,233,0.35)] hover:-translate-y-0.5 transition-all duration-200 ease cursor-default">
             Core Features
           </span>
@@ -153,7 +158,7 @@ const Landing = () => {
         </div>
 
         <motion.div 
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 w-full pb-16"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto px-4 sm:px-6 w-full pb-16"
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.2 }}
@@ -240,7 +245,6 @@ const Landing = () => {
             })}
           </div>
         </div>
-      </main>
 
       <footer className="w-full border-t border-border-color py-8 mt-auto z-10 bg-background/50 backdrop-blur-sm">
         <div className="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-center sm:text-left text-xs sm:text-sm text-text-secondary font-medium">

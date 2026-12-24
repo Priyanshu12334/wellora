@@ -1,0 +1,547 @@
+{
+  "batch": 1,
+  "range": "ids 1-30 (Fruits)",
+  "verified": [
+    {
+      "id": 1,
+      "name": "Banana",
+      "old": {
+        "calories": "89",
+        "protein": "1.1g",
+        "carbs": "22.8g",
+        "fats": "0.3g"
+      },
+      "new": {
+        "calories": 89,
+        "protein": "1.1g",
+        "carbs": "22.8g",
+        "fats": "0.3g"
+      },
+      "source": "USDA FoodData Central FDC 173944 - Bananas, raw (per 100g)",
+      "changed": false
+    },
+    {
+      "id": 2,
+      "name": "Apple",
+      "old": {
+        "calories": "52",
+        "protein": "0.3g",
+        "carbs": "13.8g",
+        "fats": "0.2g"
+      },
+      "new": {
+        "calories": 62,
+        "protein": "0.3g",
+        "carbs": "13.1g",
+        "fats": "0.6g"
+      },
+      "source": "IFCT 2017 ICMR-NIN E001 - Apple, big (seb) (per 100g)",
+      "changed": true
+    },
+    {
+      "id": 3,
+      "name": "Orange",
+      "old": {
+        "calories": "47",
+        "protein": "0.9g",
+        "carbs": "11.8g",
+        "fats": "0.1g"
+      },
+      "new": {
+        "calories": 37,
+        "protein": "0.7g",
+        "carbs": "7.9g",
+        "fats": "0.1g"
+      },
+      "source": "IFCT 2017 ICMR-NIN E047 - Orange, pulp (santra) (per 100g)",
+      "changed": true
+    },
+    {
+      "id": 4,
+      "name": "Mango",
+      "old": {
+        "calories": "60",
+        "protein": "0.8g",
+        "carbs": "15g",
+        "fats": "0.3g"
+      },
+      "new": {
+        "calories": 42,
+        "protein": "0.5g",
+        "carbs": "8.2g",
+        "fats": "0.6g"
+      },
+      "source": "IFCT 2017 ICMR-NIN E036 - Mango, ripe, banganapalli (per 100g)",
+      "changed": true
+    },
+    {
+      "id": 5,
+      "name": "Papaya",
+      "old": {
+        "calories": "43",
+        "protein": "0.5g",
+        "carbs": "11g",
+        "fats": "0.3g"
+      },
+      "new": {
+        "calories": 24,
+        "protein": "0.4g",
+        "carbs": "4.6g",
+        "fats": "0.2g"
+      },
+      "source": "IFCT 2017 ICMR-NIN E049 - Papaya, ripe (papita) (per 100g)",
+      "changed": true
+    },
+    {
+      "id": 6,
+      "name": "Watermelon",
+      "old": {
+        "calories": "30",
+        "protein": "0.6g",
+        "carbs": "7.6g",
+        "fats": "0.2g"
+      },
+      "new": {
+        "calories": 20,
+        "protein": "0.6g",
+        "carbs": "3.9g",
+        "fats": "0.2g"
+      },
+      "source": "IFCT 2017 ICMR-NIN E065 - Water melon, dark green (tarbooz) (per 100g)",
+      "changed": true
+    },
+    {
+      "id": 7,
+      "name": "Strawberry",
+      "old": {
+        "calories": "32",
+        "protein": "0.7g",
+        "carbs": "7.7g",
+        "fats": "0.3g"
+      },
+      "new": {
+        "calories": 32,
+        "protein": "0.7g",
+        "carbs": "7.7g",
+        "fats": "0.3g"
+      },
+      "source": "USDA FoodData Central - Strawberries, raw (per 100g)",
+      "changed": false
+    },
+    {
+      "id": 8,
+      "name": "Grape",
+      "old": {
+        "calories": "69",
+        "protein": "0.7g",
+        "carbs": "18.1g",
+        "fats": "0.2g"
+      },
+      "new": {
+        "calories": 54,
+        "protein": "0.6g",
+        "carbs": "11.8g",
+        "fats": "0.3g"
+      },
+      "source": "IFCT 2017 ICMR-NIN E026 - Grapes, seedless, round, green (angoor) (per 100g)",
+      "changed": true
+    },
+    {
+      "id": 9,
+      "name": "Pineapple",
+      "old": {
+        "calories": "50",
+        "protein": "0.5g",
+        "carbs": "13.1g",
+        "fats": "0.1g"
+      },
+      "new": {
+        "calories": 43,
+        "protein": "0.5g",
+        "carbs": "9.4g",
+        "fats": "0.2g"
+      },
+      "source": "IFCT 2017 ICMR-NIN E053 - Pineapple (ananas) (per 100g)",
+      "changed": true
+    },
+    {
+      "id": 10,
+      "name": "Pomegranate",
+      "old": {
+        "calories": "83",
+        "protein": "1.7g",
+        "carbs": "18.7g",
+        "fats": "1.2g"
+      },
+      "new": {
+        "calories": 55,
+        "protein": "1.3g",
+        "carbs": "11.6g",
+        "fats": "0.2g"
+      },
+      "source": "IFCT 2017 ICMR-NIN E055 - Pomegranate, maroon seeds (anar) (per 100g)",
+      "changed": true
+    },
+    {
+      "id": 11,
+      "name": "Guava",
+      "old": {
+        "calories": "68",
+        "protein": "2.6g",
+        "carbs": "14.3g",
+        "fats": "1g"
+      },
+      "new": {
+        "calories": 32,
+        "protein": "1.4g",
+        "carbs": "5.1g",
+        "fats": "0.3g"
+      },
+      "source": "IFCT 2017 ICMR-NIN E028 - Guava, white flesh (amrood) (per 100g)",
+      "changed": true
+    },
+    {
+      "id": 12,
+      "name": "Kiwi",
+      "old": {
+        "calories": "61",
+        "protein": "1.1g",
+        "carbs": "14.7g",
+        "fats": "0.5g"
+      },
+      "new": {
+        "calories": 61,
+        "protein": "1.1g",
+        "carbs": "14.7g",
+        "fats": "0.5g"
+      },
+      "source": "USDA FoodData Central - Kiwi fruit, raw, green (per 100g)",
+      "changed": false
+    },
+    {
+      "id": 13,
+      "name": "Peach",
+      "old": {
+        "calories": "39",
+        "protein": "0.9g",
+        "carbs": "9.5g",
+        "fats": "0.3g"
+      },
+      "new": {
+        "calories": 40,
+        "protein": "0.9g",
+        "carbs": "9.5g",
+        "fats": "0.3g"
+      },
+      "source": "IFCT 2017 ICMR-NIN - Peach (per 100g)",
+      "changed": true
+    },
+    {
+      "id": 14,
+      "name": "Pear",
+      "old": {
+        "calories": "57",
+        "protein": "0.4g",
+        "carbs": "15.2g",
+        "fats": "0.1g"
+      },
+      "new": {
+        "calories": 38,
+        "protein": "0.4g",
+        "carbs": "8.1g",
+        "fats": "0.3g"
+      },
+      "source": "IFCT 2017 ICMR-NIN E051 - Pear (nashpati) (per 100g)",
+      "changed": true
+    },
+    {
+      "id": 15,
+      "name": "Plum",
+      "old": {
+        "calories": "46",
+        "protein": "0.7g",
+        "carbs": "11.4g",
+        "fats": "0.3g"
+      },
+      "new": {
+        "calories": 57,
+        "protein": "0.6g",
+        "carbs": "11.4g",
+        "fats": "0.3g"
+      },
+      "source": "IFCT 2017 ICMR-NIN - Plum (per 100g)",
+      "changed": true
+    },
+    {
+      "id": 16,
+      "name": "Cherry",
+      "old": {
+        "calories": "50",
+        "protein": "1g",
+        "carbs": "12.2g",
+        "fats": "0.3g"
+      },
+      "new": {
+        "calories": 50,
+        "protein": "1g",
+        "carbs": "12.2g",
+        "fats": "0.3g"
+      },
+      "source": "USDA FoodData Central - Cherries, raw (per 100g)",
+      "changed": false
+    },
+    {
+      "id": 17,
+      "name": "Blueberry",
+      "old": {
+        "calories": "57",
+        "protein": "0.7g",
+        "carbs": "14.5g",
+        "fats": "0.3g"
+      },
+      "new": {
+        "calories": 57,
+        "protein": "0.7g",
+        "carbs": "14.5g",
+        "fats": "0.3g"
+      },
+      "source": "USDA FoodData Central - Blueberries, raw (per 100g)",
+      "changed": false
+    },
+    {
+      "id": 18,
+      "name": "Fig",
+      "old": {
+        "calories": "74",
+        "protein": "0.8g",
+        "carbs": "19.2g",
+        "fats": "0.3g"
+      },
+      "new": {
+        "calories": 74,
+        "protein": "0.8g",
+        "carbs": "19.2g",
+        "fats": "0.3g"
+      },
+      "source": "IFCT 2017 ICMR-NIN E020 - Fig (per 100g)",
+      "changed": false
+    },
+    {
+      "id": 19,
+      "name": "Apricot",
+      "old": {
+        "calories": "48",
+        "protein": "1.4g",
+        "carbs": "11.1g",
+        "fats": "0.4g"
+      },
+      "new": {
+        "calories": 48,
+        "protein": "1.4g",
+        "carbs": "11.1g",
+        "fats": "0.4g"
+      },
+      "source": "USDA FoodData Central - Apricots, raw (per 100g)",
+      "changed": false
+    },
+    {
+      "id": 20,
+      "name": "Avocado",
+      "old": {
+        "calories": "160",
+        "protein": "2g",
+        "carbs": "8.5g",
+        "fats": "14.7g"
+      },
+      "new": {
+        "calories": 160,
+        "protein": "2g",
+        "carbs": "8.5g",
+        "fats": "14.7g"
+      },
+      "source": "USDA FoodData Central - Avocado, raw (per 100g)",
+      "changed": false
+    },
+    {
+      "id": 21,
+      "name": "Raspberry",
+      "old": {
+        "calories": "52",
+        "protein": "1.2g",
+        "carbs": "11.9g",
+        "fats": "0.7g"
+      },
+      "new": {
+        "calories": 52,
+        "protein": "1.2g",
+        "carbs": "11.9g",
+        "fats": "0.7g"
+      },
+      "source": "USDA FoodData Central - Raspberries, raw (per 100g)",
+      "changed": false
+    },
+    {
+      "id": 22,
+      "name": "Blackberry",
+      "old": {
+        "calories": "43",
+        "protein": "1.4g",
+        "carbs": "9.6g",
+        "fats": "0.5g"
+      },
+      "new": {
+        "calories": 43,
+        "protein": "1.4g",
+        "carbs": "9.6g",
+        "fats": "0.5g"
+      },
+      "source": "USDA FoodData Central - Blackberries, raw (per 100g)",
+      "changed": false
+    },
+    {
+      "id": 23,
+      "name": "Coconut",
+      "old": {
+        "calories": "354",
+        "protein": "3.3g",
+        "carbs": "15.2g",
+        "fats": "33.5g"
+      },
+      "new": {
+        "calories": 409,
+        "protein": "3.8g",
+        "carbs": "6.3g",
+        "fats": "41.4g"
+      },
+      "source": "IFCT 2017 ICMR-NIN H007 - Coconut, kernel, fresh (per 100g)",
+      "changed": true
+    },
+    {
+      "id": 24,
+      "name": "Lemon",
+      "old": {
+        "calories": "29",
+        "protein": "1.1g",
+        "carbs": "9.3g",
+        "fats": "0.3g"
+      },
+      "new": {
+        "calories": 37,
+        "protein": "0.4g",
+        "carbs": "9.3g",
+        "fats": "0.3g"
+      },
+      "source": "IFCT 2017 ICMR-NIN - Lemon (per 100g)",
+      "changed": true
+    },
+    {
+      "id": 25,
+      "name": "Lime",
+      "old": {
+        "calories": "30",
+        "protein": "0.7g",
+        "carbs": "10.5g",
+        "fats": "0.2g"
+      },
+      "new": {
+        "calories": 30,
+        "protein": "0.7g",
+        "carbs": "10.5g",
+        "fats": "0.2g"
+      },
+      "source": "USDA FoodData Central - Limes, raw (per 100g)",
+      "changed": false
+    },
+    {
+      "id": 26,
+      "name": "Musk Melon",
+      "old": {
+        "calories": "34",
+        "protein": "0.8g",
+        "carbs": "8.2g",
+        "fats": "0.2g"
+      },
+      "new": {
+        "calories": 23,
+        "protein": "0.4g",
+        "carbs": "4.2g",
+        "fats": "0.2g"
+      },
+      "source": "IFCT 2017 ICMR-NIN E045 - Musk melon, orange flesh (per 100g)",
+      "changed": true
+    },
+    {
+      "id": 27,
+      "name": "Sweet Lime",
+      "old": {
+        "calories": "43",
+        "protein": "0.8g",
+        "carbs": "9.3g",
+        "fats": "0.3g"
+      },
+      "new": {
+        "calories": 43,
+        "protein": "0.8g",
+        "carbs": "9.3g",
+        "fats": "0.3g"
+      },
+      "source": "IFCT 2017 ICMR-NIN E034 - Sweet lime, pulp (mosambi) (per 100g)",
+      "changed": false
+    },
+    {
+      "id": 28,
+      "name": "Custard Apple",
+      "old": {
+        "calories": "94",
+        "protein": "2.1g",
+        "carbs": "23.6g",
+        "fats": "0.6g"
+      },
+      "new": {
+        "calories": 94,
+        "protein": "2.1g",
+        "carbs": "23.6g",
+        "fats": "0.6g"
+      },
+      "source": "IFCT 2017 ICMR-NIN - Custard Apple (per 100g)",
+      "changed": false
+    },
+    {
+      "id": 29,
+      "name": "Sapodilla",
+      "old": {
+        "calories": "83",
+        "protein": "0.4g",
+        "carbs": "20g",
+        "fats": "1.1g"
+      },
+      "new": {
+        "calories": 73,
+        "protein": "0.9g",
+        "carbs": "13.9g",
+        "fats": "1.3g"
+      },
+      "source": "IFCT 2017 ICMR-NIN E060 - Sapota (chikoo) (per 100g)",
+      "changed": true
+    },
+    {
+      "id": 30,
+      "name": "Jackfruit",
+      "old": {
+        "calories": "95",
+        "protein": "1.7g",
+        "carbs": "23.2g",
+        "fats": "0.6g"
+      },
+      "new": {
+        "calories": 72,
+        "protein": "2.7g",
+        "carbs": "23.2g",
+        "fats": "0.6g"
+      },
+      "source": "IFCT 2017 ICMR-NIN E030 - Jackfruit, ripe (per 100g)",
+      "changed": true
+    }
+  ],
+  "unchanged": []
+}

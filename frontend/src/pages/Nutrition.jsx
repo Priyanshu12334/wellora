@@ -1,10 +1,27 @@
 import React, { useState, useEffect } from 'react';
-import { Search, Apple, Sparkles, ChefHat, Activity, Heart, ArrowRight } from 'lucide-react';
+import { Search, Apple, Sparkles, ChefHat, Activity, ArrowRight, Trash2, RotateCcw, ChevronLeft, ChevronRight } from 'lucide-react';
 import api from '../utils/api';
 import { toast } from 'react-toastify';
 import { motion } from 'framer-motion';
 
 const Nutrition = () => {
+  const getKolkataToday = () => new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit'
+  }).format(new Date());
+  const shiftDate = (date, amount) => {
+    const next = new Date(`${date}T00:00:00.000Z`);
+    next.setUTCDate(next.getUTCDate() + amount);
+    return next.toISOString().slice(0, 10);
+  };
+  const [selectedLogDate, setSelectedLogDate] = useState(getKolkataToday);
+  const todayLogDate = getKolkataToday();
+  const yesterdayLogDate = shiftDate(todayLogDate, -1);
+  const logTitle = selectedLogDate === todayLogDate
+    ? "Today's log"
+    : selectedLogDate === yesterdayLogDate
+      ? "Yesterday's log"
+      : new Intl.DateTimeFormat('en', { timeZone: 'UTC', year: 'numeric', month: 'long', day: 'numeric' })
+        .format(new Date(`${selectedLogDate}T00:00:00.000Z`));
   const [query, setQuery] = useState('');
   const [searchLoading, setSearchLoading] = useState(false);
   const [suggestionLoading, setSuggestionLoading] = useState(true);
@@ -12,8 +29,59 @@ const Nutrition = () => {
   const [alternatives, setAlternatives] = useState([]);
   const [suggestions, setSuggestions] = useState(null);
   const [errorText, setErrorText] = useState('');
+  const [portion, setPortion] = useState('100');
+  const [logs, setLogs] = useState([]);
+  const [usuals, setUsuals] = useState([]);
+  const [lastAdded, setLastAdded] = useState(null);
 
   const [preference, setPreference] = useState(localStorage.getItem('nutritionPreference') || 'vegetarian');
+
+  const numericMacro = value => Number.parseFloat(String(value || 0)) || 0;
+  const portionGrams = Number.parseFloat(portion);
+  const portionValid = Number.isFinite(portionGrams) && portionGrams > 0;
+  const getFoodPayload = (food, amount = 1) => ({
+    foodId: String(food.id || food.foodId || food.name.toLowerCase()), name: food.name, portion: amount * 100,
+    unit: food.unit === '100g' ? getItemUnit(food) : String(food.unit || 'g').toLowerCase(),
+    calories: Math.round(numericMacro(food.calories) * amount), protein: Number((numericMacro(food.protein) * amount).toFixed(1)),
+    carbs: Number((numericMacro(food.carbs) * amount).toFixed(1)), fats: Number((numericMacro(food.fats) * amount).toFixed(1))
+  });
+  const getItemUnit = item => item.unit === '100g'
+    ? (/(^water$|juice|tea|coffee|milk|buttermilk|lassi|soda|shake|smoothie|drink|beverage|soup|nectar|kombucha|cola)/i.test(item.name) ? 'ml' : 'g')
+    : String(item.unit || 'g').toLowerCase();
+  const getUsualAmount = item => item.unit === '100g' ? Number(item.portion) : Number(item.portion) / 100;
+  const getDisplayedQuantity = item => item.unit === '100g' ? Number(item.portion) * 100 : Number(item.portion);
+
+  const refreshFoodLog = async (date = selectedLogDate) => {
+    try { const res = await api.get(`/nutrition/log?date=${encodeURIComponent(date)}`); setLogs(res.data.logs || []); setUsuals(res.data.usuals || []); }
+    catch (err) { console.error('Failed to load food log', err); }
+  };
+  useEffect(() => { refreshFoodLog(selectedLogDate); }, [selectedLogDate]);
+
+  const addFood = async (food, amount = 1) => {
+    try {
+      const res = await api.post('/nutrition/log', getFoodPayload(food, amount));
+      if (selectedLogDate === todayLogDate) {
+        setLogs(current => [res.data, ...current]);
+        setLastAdded(res.data._id);
+      }
+      toast.success(`${food.name} added to today's log`);
+    } catch (err) { toast.error(err.response?.data?.message || 'Unable to add food'); }
+  };
+  const saveUsual = async () => {
+    try {
+      const res = await api.post('/nutrition/usuals', { ...getFoodPayload(foodResult, 1), portion: portionGrams });
+      setUsuals(current => [res.data, ...current.filter(item => item.name.trim().toLocaleLowerCase('en') !== res.data.name.trim().toLocaleLowerCase('en'))]);
+      toast.success('Saved to your usuals');
+    } catch (err) { toast.error(err.response?.data?.message || 'Unable to save usual'); }
+  };
+  const removeLog = async id => {
+    try { await api.delete(`/nutrition/log/${id}`); setLogs(current => current.filter(item => item._id !== id)); if (lastAdded === id) setLastAdded(null); }
+    catch (err) { toast.error('Unable to delete food'); }
+  };
+  const removeUsual = async id => {
+    try { await api.delete(`/nutrition/usuals/${id}`); setUsuals(current => current.filter(item => item._id !== id)); }
+    catch (err) { toast.error('Unable to remove usual'); }
+  };
 
   // Fetch meal suggestions on load or when preference changes
   const fetchMealSuggestions = async (pref = preference) => {
@@ -52,13 +120,14 @@ const Nutrition = () => {
     setErrorText('');
     try {
       const res = await api.get(`/nutrition/search?q=${encodeURIComponent(cleanQuery)}`);
-      setFoodResult(res.data.data);
+      setFoodResult({ ...res.data.data, unit: String(res.data.data.unit || 'g').toLowerCase() === 'ml' ? 'ml' : 'g' });
+      setPortion('100');
       setAlternatives(res.data.alternatives || []);
     } catch (err) {
       console.error(err);
       setFoodResult(null);
       setAlternatives([]);
-      setErrorText('Unable to fetch nutrition information.');
+      setErrorText(err.response?.data?.message || 'Unable to fetch nutrition information.');
       toast.error(err.response?.data?.message || 'Food search failed');
     } finally {
       setSearchLoading(false);
@@ -97,16 +166,18 @@ const Nutrition = () => {
                   placeholder="Search food item (e.g. Samosa, Oats, Egg, Avocado)..."
                   className="w-full pl-11 pr-4 py-3 rounded-xl bg-surface border border-transparent focus:border-sky-500 focus:bg-card outline-none transition-all duration-200 text-text-sky text-sm"
                 />
-                <Search className="w-5 h-5 text-text-secondary absolute left-4 top-1/2 -translate-y-1/2" />
+                <Search className="w-5 h-5 text-text-secondary absolute left-4 top-1/2 -translate-y-1/2 cursor-pointer" />
               </div>
               <button
                 type="submit"
                 disabled={searchLoading}
-                className="px-6 py-3 bg-sky-600 hover:bg-sky-500 text-white font-semibold rounded-xl shadow-md shadow-sky-500/25 transition-all flex items-center gap-2 disabled:opacity-50 shrink-0 text-sm"
+                className="px-6 py-3 bg-sky-600 hover:bg-sky-500 text-white font-semibold rounded-xl shadow-md shadow-sky-500/25 transition-all flex items-center gap-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 shrink-0 text-sm"
               >
                 {searchLoading ? 'Searching...' : 'Search'}
               </button>
             </form>
+
+            {usuals.length > 0 && <div className="mt-5"><div className="text-xs font-bold uppercase tracking-wider text-text-secondary mb-2">Your usuals</div><div className="flex flex-wrap gap-2">{usuals.map(item => <div key={item._id} className="inline-flex items-center gap-1 rounded-full bg-sky-500/10 border border-sky-500/20 pl-3 pr-1 py-1 text-xs"><button onClick={() => addFood(item, getUsualAmount(item))} className="font-semibold text-text-sky cursor-pointer">{item.name} · {getDisplayedQuantity(item)} {getItemUnit(item).toLowerCase()}</button><button onClick={() => removeUsual(item._id)} aria-label={`Remove ${item.name} from usuals`} className="p-1 text-text-secondary hover:text-rose-500 cursor-pointer"><Trash2 className="w-3.5 h-3.5 cursor-pointer" /></button></div>)}</div></div>}
 
             {errorText && (
               <p className="text-sm text-center text-rose-500 mt-4 font-medium">
@@ -165,30 +236,32 @@ const Nutrition = () => {
 
                 {/* Macro values Grid */}
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-                  <div className="bg-surface/50 dark:bg-slate-900/20 border border-border-color p-3 rounded-xl text-center">
-                    <span className="text-xs text-text-secondary block">Calories</span>
-                    <span className="text-xl font-bold text-text-sky block mt-1">{foodResult.calories} kcal</span>
+                  <div className="bg-[#FAFAF7] border border-[#E5E7EB] p-3 rounded-xl text-center">
+                    <span className="text-xs font-semibold text-slate-700 block">Calories</span>
+                    <span className="text-xl font-bold text-slate-900 block mt-1">{Math.round(numericMacro(foodResult.calories) * (portionValid ? portionGrams / 100 : 0))} kcal</span>
                   </div>
-                  <div className="bg-surface/50 dark:bg-slate-900/20 border border-border-color p-3 rounded-xl text-center">
-                    <span className="text-xs text-text-secondary block">Protein</span>
-                    <span className="text-xl font-bold text-emerald-600 dark:text-emerald-400 block mt-1">{foodResult.protein}</span>
+                  <div className="bg-[#FAFAF7] border border-[#E5E7EB] p-3 rounded-xl text-center">
+                    <span className="text-xs font-semibold text-slate-700 block">Protein</span>
+                    <span className="text-xl font-bold text-emerald-600 block mt-1">{(numericMacro(foodResult.protein) * (portionValid ? portionGrams / 100 : 0)).toFixed(1)}g</span>
                   </div>
-                  <div className="bg-surface/50 dark:bg-slate-900/20 border border-border-color p-3 rounded-xl text-center">
-                    <span className="text-xs text-text-secondary block">Carbs</span>
-                    <span className="text-xl font-bold text-amber-600 dark:text-amber-500 block mt-1">{foodResult.carbs}</span>
+                  <div className="bg-[#FAFAF7] border border-[#E5E7EB] p-3 rounded-xl text-center">
+                    <span className="text-xs font-semibold text-slate-700 block">Carbs</span>
+                    <span className="text-xl font-bold text-amber-600 block mt-1">{(numericMacro(foodResult.carbs) * (portionValid ? portionGrams / 100 : 0)).toFixed(1)}g</span>
                   </div>
-                  <div className="bg-surface/50 dark:bg-slate-900/20 border border-border-color p-3 rounded-xl text-center">
-                    <span className="text-xs text-text-secondary block">Fats</span>
-                    <span className="text-xl font-bold text-rose-500 block mt-1">{foodResult.fats}</span>
+                  <div className="bg-[#FAFAF7] border border-[#E5E7EB] p-3 rounded-xl text-center">
+                    <span className="text-xs font-semibold text-slate-700 block">Fats</span>
+                    <span className="text-xl font-bold text-rose-600 block mt-1">{(numericMacro(foodResult.fats) * (portionValid ? portionGrams / 100 : 0)).toFixed(1)}g</span>
                   </div>
                 </div>
 
+                <div className="flex flex-wrap items-end gap-3"><label className="text-xs font-semibold text-text-secondary">Quantity ({foodResult.unit || 'g'})<input type="text" inputMode="decimal" value={portion} onChange={e => setPortion(e.target.value)} className="block mt-1 w-28 px-3 py-2 rounded-lg bg-surface border border-border-color text-text-sky" /></label><button disabled={!portionValid} onClick={() => addFood(foodResult, portionGrams / 100)} className="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-sm font-semibold cursor-pointer disabled:cursor-not-allowed disabled:opacity-50">Add to today's log</button><button disabled={!portionValid} onClick={saveUsual} className="px-4 py-2.5 rounded-xl bg-surface border border-border-color text-text-sky text-sm font-semibold cursor-pointer disabled:cursor-not-allowed disabled:opacity-50">Save as usual</button></div>
+
                 {/* Recommendation Panel */}
-                <div className="p-4 bg-sky-50 dark:bg-sky-950/20 border border-sky-100 dark:border-sky-900/30 rounded-xl flex items-start gap-3">
+                <div className="p-4 bg-[#FAFAF7] border border-[#E5E7EB] rounded-xl flex items-start gap-3">
                   <Activity className="w-5 h-5 text-sky-600 shrink-0 mt-0.5" />
                   <div>
-                    <h4 className="font-bold text-xs uppercase tracking-wider text-sky-700 dark:text-sky-400">Recommendation</h4>
-                    <p className="text-sm text-text-sky leading-relaxed mt-1">
+                    <h4 className="font-bold text-xs uppercase tracking-wider text-slate-900">Recommendation</h4>
+                    <p className="text-sm text-slate-800 leading-relaxed mt-1">
                       {foodResult.recommendation}
                     </p>
                   </div>
@@ -217,7 +290,7 @@ const Nutrition = () => {
                           setQuery(item.name);
                           handleSearch(null, item.name);
                         }}
-                        className="p-3 bg-surface hover:bg-slate-200 dark:hover:bg-slate-800/60 border border-border-color hover:border-sky-500/50 rounded-xl transition-all cursor-pointer flex flex-col justify-between"
+                        className="p-3 bg-surface hover:bg-slate-200 dark:hover:bg-slate-200/60 border border-border-color hover:border-sky-500/50 rounded-xl transition-all cursor-pointer flex flex-col justify-between"
                       >
                         <div className="flex justify-between items-start gap-2">
                           <span className="font-bold text-sm text-text-sky capitalize truncate">{item.name}</span>
@@ -236,6 +309,8 @@ const Nutrition = () => {
               )}
             </motion.div>
           )}
+
+          <div className="glass-card p-6 space-y-4"><div className="space-y-2"><div className="flex items-center justify-between gap-3"><h3 className="font-bold text-lg text-text-sky">{logTitle}</h3><div className="flex items-center gap-1"><button onClick={() => setSelectedLogDate(current => shiftDate(current, -1))} aria-label="View previous day" className="p-2 rounded-lg text-text-secondary hover:text-sky-600 hover:bg-surface cursor-pointer"><ChevronLeft className="w-4 h-4" /></button><button onClick={() => setSelectedLogDate(current => shiftDate(current, 1))} disabled={selectedLogDate >= todayLogDate} aria-label="View next day" className="p-2 rounded-lg text-text-secondary hover:text-sky-600 hover:bg-surface cursor-pointer disabled:cursor-not-allowed disabled:opacity-40"><ChevronRight className="w-4 h-4" /></button></div></div><div className="flex items-center justify-between gap-2"><div className="whitespace-nowrap sm:px-3 sm:py-1 sm:text-lg sm:font-semibold rounded-full bg-sky-100 px-3 py-1 text-xs font-semibold text-slate-700"><span>{logs.length} {logs.length === 1 ? 'item' : 'items'}</span><span className="font-bold text-sky-900">· {Math.round(logs.reduce((sum, item) => sum + item.calories, 0))} kcal</span></div><div className="flex items-center gap-1">{lastAdded && selectedLogDate === todayLogDate && <button onClick={() => removeLog(lastAdded)} className="flex items-center gap-1 text-xs text-sky-600 font-semibold cursor-pointer"><RotateCcw className="w-3.5 h-3.5 cursor-pointer" /> Undo</button>}</div></div></div>{logs.length === 0 ? <p className="text-sm text-text-secondary">No foods logged for this date.</p> : <div className="space-y-2">{logs.map(item => <div key={item._id} className="flex items-center justify-between gap-3 p-3 bg-surface rounded-xl"><div><div className="text-sm font-semibold text-text-sky"><span className="capitalize">{item.name}</span> <span className="text-xs text-text-secondary font-normal">· {getDisplayedQuantity(item)} {getItemUnit(item)}</span></div><div className="text-xs text-text-secondary mt-1">{item.calories} kcal · P {item.protein}g · C {item.carbs}g · F {item.fats}g</div></div><button onClick={() => removeLog(item._id)} aria-label={`Delete ${item.name}`} className="p-2 text-text-secondary hover:text-rose-500 cursor-pointer"><Trash2 className="w-4 h-4 cursor-pointer" /></button></div>)}</div>}</div>
         </div>
 
         {/* Right Section: Meal Suggestions (Featured Recommendation Card) */}

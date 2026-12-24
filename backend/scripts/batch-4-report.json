@@ -1,0 +1,577 @@
+{
+  "batch": 4,
+  "range": "ids 91-120 (Indian Snacks)",
+  "verified": [],
+  "unverified": [
+    {
+      "id": 91,
+      "name": "Samosa",
+      "old": {
+        "calories": "262",
+        "protein": "4g",
+        "carbs": "31g",
+        "fats": "14g"
+      },
+      "new": {
+        "calories": 262,
+        "protein": "4g",
+        "carbs": "31g",
+        "fats": "14g"
+      },
+      "source": "Recipe estimate from IFCT 2017 raw ingredients (atta A019, potato F006, peas D061, oil for deep frying) - composite deep-fried snack, no lab value found",
+      "changed": false,
+      "recipeEstimate": true
+    },
+    {
+      "id": 92,
+      "name": "Kachori",
+      "old": {
+        "calories": "380",
+        "protein": "6g",
+        "carbs": "42g",
+        "fats": "21g"
+      },
+      "new": {
+        "calories": 380,
+        "protein": "6g",
+        "carbs": "42g",
+        "fats": "21g"
+      },
+      "source": "Recipe estimate from IFCT 2017 raw ingredients (atta A019, urad dal B003, oil) - composite deep-fried snack, no lab value found",
+      "changed": false,
+      "recipeEstimate": true
+    },
+    {
+      "id": 93,
+      "name": "Poha",
+      "old": {
+        "calories": "250",
+        "protein": "4g",
+        "carbs": "45g",
+        "fats": "5g"
+      },
+      "new": {
+        "calories": 250,
+        "protein": "4g",
+        "carbs": "45g",
+        "fats": "5g"
+      },
+      "source": "Recipe estimate from IFCT 2017 A011 rice flakes (poha, dry) 354 kcal/100g raw + vegetables + peanuts + oil - cooked dish, no lab value found",
+      "changed": false,
+      "recipeEstimate": true
+    },
+    {
+      "id": 94,
+      "name": "Upma",
+      "old": {
+        "calories": "210",
+        "protein": "5g",
+        "carbs": "38g",
+        "fats": "4g"
+      },
+      "new": {
+        "calories": 210,
+        "protein": "5g",
+        "carbs": "38g",
+        "fats": "4g"
+      },
+      "source": "Recipe estimate from IFCT 2017 A022 semolina (sooji) 334 kcal/100g raw + vegetables + oil - cooked dish, no lab value found",
+      "changed": false,
+      "recipeEstimate": true
+    },
+    {
+      "id": 95,
+      "name": "Dhokla",
+      "old": {
+        "calories": "160",
+        "protein": "6g",
+        "carbs": "24g",
+        "fats": "4g"
+      },
+      "new": {
+        "calories": 160,
+        "protein": "6g",
+        "carbs": "24g",
+        "fats": "4g"
+      },
+      "source": "Recipe estimate from IFCT 2017 raw ingredients (chana dal B001, rice A015) - steamed fermented snack, no lab value found",
+      "changed": false,
+      "recipeEstimate": true
+    },
+    {
+      "id": 96,
+      "name": "Khandvi",
+      "old": {
+        "calories": "120",
+        "protein": "4g",
+        "carbs": "16g",
+        "fats": "4.5g"
+      },
+      "new": {
+        "calories": 120,
+        "protein": "4g",
+        "carbs": "16g",
+        "fats": "4.5g"
+      },
+      "source": "Recipe estimate from IFCT 2017 raw ingredients (chickpea flour, curd L152) - steamed snack, no lab value found",
+      "changed": false,
+      "recipeEstimate": true
+    },
+    {
+      "id": 97,
+      "name": "Pakora",
+      "old": {
+        "calories": "280",
+        "protein": "5g",
+        "carbs": "25g",
+        "fats": "18g"
+      },
+      "new": {
+        "calories": 280,
+        "protein": "5g",
+        "carbs": "25g",
+        "fats": "18g"
+      },
+      "source": "Recipe estimate from IFCT 2017 raw ingredients (chickpea flour, vegetables, oil for deep frying) - composite deep-fried snack, no lab value found",
+      "changed": false,
+      "recipeEstimate": true
+    },
+    {
+      "id": 98,
+      "name": "Bhel Puri",
+      "old": {
+        "calories": "180",
+        "protein": "4g",
+        "carbs": "32g",
+        "fats": "3.5g"
+      },
+      "new": {
+        "calories": 180,
+        "protein": "4g",
+        "carbs": "32g",
+        "fats": "3.5g"
+      },
+      "source": "Recipe estimate from IFCT 2017 raw ingredients (puffed rice, vegetables, sev, chutneys) - chaat snack, no lab value found",
+      "changed": false,
+      "recipeEstimate": true
+    },
+    {
+      "id": 99,
+      "name": "Sev Puri",
+      "old": {
+        "calories": "310",
+        "protein": "5g",
+        "carbs": "42g",
+        "fats": "14g"
+      },
+      "new": {
+        "calories": 310,
+        "protein": "5g",
+        "carbs": "42g",
+        "fats": "14g"
+      },
+      "source": "Recipe estimate from IFCT 2017 raw ingredients (puri, sev, potato, chutneys) - chaat snack, no lab value found",
+      "changed": false,
+      "recipeEstimate": true
+    },
+    {
+      "id": 100,
+      "name": "Pani Puri",
+      "old": {
+        "calories": "150",
+        "protein": "3g",
+        "carbs": "25g",
+        "fats": "4g"
+      },
+      "new": {
+        "calories": 150,
+        "protein": "3g",
+        "carbs": "25g",
+        "fats": "4g"
+      },
+      "source": "Recipe estimate from IFCT 2017 raw ingredients (puri, potato, chickpeas, tamarind water) - chaat snack, no lab value found",
+      "changed": false,
+      "recipeEstimate": true
+    },
+    {
+      "id": 101,
+      "name": "Aloo Tikki",
+      "old": {
+        "calories": "220",
+        "protein": "3g",
+        "carbs": "28g",
+        "fats": "11g"
+      },
+      "new": {
+        "calories": 220,
+        "protein": "3g",
+        "carbs": "28g",
+        "fats": "11g"
+      },
+      "source": "Recipe estimate from IFCT 2017 raw ingredients (potato F006, bread crumbs, oil for shallow frying) - cutlet snack, no lab value found",
+      "changed": false,
+      "recipeEstimate": true
+    },
+    {
+      "id": 102,
+      "name": "Pav Bhaji",
+      "old": {
+        "calories": "450",
+        "protein": "9g",
+        "carbs": "62g",
+        "fats": "18g"
+      },
+      "new": {
+        "calories": 220,
+        "protein": "5g",
+        "carbs": "31g",
+        "fats": "9g"
+      },
+      "source": "Recipe estimate from IFCT 2017 raw ingredients (mixed vegetables, pav/bread, butter) - per 100g cooked dish estimate, no lab value found",
+      "changed": true,
+      "recipeEstimate": true
+    },
+    {
+      "id": 103,
+      "name": "Vada Pav",
+      "old": {
+        "calories": "300",
+        "protein": "6g",
+        "carbs": "44g",
+        "fats": "11g"
+      },
+      "new": {
+        "calories": 300,
+        "protein": "6g",
+        "carbs": "44g",
+        "fats": "11g"
+      },
+      "source": "Recipe estimate from IFCT 2017 raw ingredients (urad dal B003 for vada, pav bread, chutneys) - per 100g estimate, no lab value found",
+      "changed": false,
+      "recipeEstimate": true
+    },
+    {
+      "id": 104,
+      "name": "Papdi Chaat",
+      "old": {
+        "calories": "330",
+        "protein": "6g",
+        "carbs": "48g",
+        "fats": "13g"
+      },
+      "new": {
+        "calories": 330,
+        "protein": "6g",
+        "carbs": "48g",
+        "fats": "13g"
+      },
+      "source": "Recipe estimate from IFCT 2017 raw ingredients (papdi, potato, chickpeas, yogurt, sev, chutneys) - chaat, no lab value found",
+      "changed": false,
+      "recipeEstimate": true
+    },
+    {
+      "id": 105,
+      "name": "Dahi Vada",
+      "old": {
+        "calories": "280",
+        "protein": "8g",
+        "carbs": "34g",
+        "fats": "12g"
+      },
+      "new": {
+        "calories": 280,
+        "protein": "8g",
+        "carbs": "34g",
+        "fats": "12g"
+      },
+      "source": "Recipe estimate from IFCT 2017 raw ingredients (urad dal B003, curd L152, spices) - per 100g estimate, no lab value found",
+      "changed": false,
+      "recipeEstimate": true
+    },
+    {
+      "id": 106,
+      "name": "Murukku",
+      "old": {
+        "calories": "150",
+        "protein": "2.5g",
+        "carbs": "18g",
+        "fats": "8g"
+      },
+      "new": {
+        "calories": 150,
+        "protein": "2.5g",
+        "carbs": "18g",
+        "fats": "8g"
+      },
+      "source": "Recipe estimate from IFCT 2017 raw ingredients (rice flour A015, urad dal flour B003, oil) - deep-fried snack, no lab value found",
+      "changed": false,
+      "recipeEstimate": true
+    },
+    {
+      "id": 107,
+      "name": "Chakli",
+      "old": {
+        "calories": "160",
+        "protein": "3g",
+        "carbs": "20g",
+        "fats": "8g"
+      },
+      "new": {
+        "calories": 160,
+        "protein": "3g",
+        "carbs": "20g",
+        "fats": "8g"
+      },
+      "source": "Recipe estimate from IFCT 2017 raw ingredients (rice flour, urad dal flour, oil) - deep-fried snack, no lab value found",
+      "changed": false,
+      "recipeEstimate": true
+    },
+    {
+      "id": 108,
+      "name": "Namkeen",
+      "old": {
+        "calories": "170",
+        "protein": "4g",
+        "carbs": "15g",
+        "fats": "11g"
+      },
+      "new": {
+        "calories": 170,
+        "protein": "4g",
+        "carbs": "15g",
+        "fats": "11g"
+      },
+      "source": "Recipe estimate from IFCT 2017 raw ingredients (mixed flours, pulses, oil, spices) - savory snack mix, no lab value found",
+      "changed": false,
+      "recipeEstimate": true
+    },
+    {
+      "id": 109,
+      "name": "Mathri",
+      "old": {
+        "calories": "180",
+        "protein": "3g",
+        "carbs": "22g",
+        "fats": "9g"
+      },
+      "new": {
+        "calories": 180,
+        "protein": "3g",
+        "carbs": "22g",
+        "fats": "9g"
+      },
+      "source": "Recipe estimate from IFCT 2017 raw ingredients (atta A019, oil) - deep-fried cracker, no lab value found",
+      "changed": false,
+      "recipeEstimate": true
+    },
+    {
+      "id": 110,
+      "name": "Medu Vada",
+      "old": {
+        "calories": "220",
+        "protein": "6g",
+        "carbs": "24g",
+        "fats": "11g"
+      },
+      "new": {
+        "calories": 220,
+        "protein": "6g",
+        "carbs": "24g",
+        "fats": "11g"
+      },
+      "source": "Recipe estimate from IFCT 2017 raw ingredients (urad dal B003, oil for deep frying) - deep-fried lentil donut, no lab value found",
+      "changed": false,
+      "recipeEstimate": true
+    },
+    {
+      "id": 111,
+      "name": "Sabudana Vada",
+      "old": {
+        "calories": "280",
+        "protein": "2g",
+        "carbs": "42g",
+        "fats": "12g"
+      },
+      "new": {
+        "calories": 280,
+        "protein": "2g",
+        "carbs": "42g",
+        "fats": "12g"
+      },
+      "source": "Recipe estimate from IFCT 2017 raw ingredients (sago/tapioca, potato, peanuts, oil) - deep-fried snack, no lab value found",
+      "changed": false,
+      "recipeEstimate": true
+    },
+    {
+      "id": 112,
+      "name": "Banana Chips",
+      "old": {
+        "calories": "150",
+        "protein": "1g",
+        "carbs": "18g",
+        "fats": "9g"
+      },
+      "new": {
+        "calories": 150,
+        "protein": "1g",
+        "carbs": "18g",
+        "fats": "9g"
+      },
+      "source": "Recipe estimate from IFCT 2017 E012 banana + oil for deep frying - fried fruit chips, no lab value found",
+      "changed": false,
+      "recipeEstimate": true
+    },
+    {
+      "id": 113,
+      "name": "Gathiya",
+      "old": {
+        "calories": "160",
+        "protein": "4g",
+        "carbs": "14g",
+        "fats": "10g"
+      },
+      "new": {
+        "calories": 160,
+        "protein": "4g",
+        "carbs": "14g",
+        "fats": "10g"
+      },
+      "source": "Recipe estimate from IFCT 2017 raw ingredients (chickpea flour, oil, spices) - deep-fried snack, no lab value found",
+      "changed": false,
+      "recipeEstimate": true
+    },
+    {
+      "id": 114,
+      "name": "Sev",
+      "old": {
+        "calories": "160",
+        "protein": "3.5g",
+        "carbs": "15g",
+        "fats": "10g"
+      },
+      "new": {
+        "calories": 160,
+        "protein": "3.5g",
+        "carbs": "15g",
+        "fats": "10g"
+      },
+      "source": "Recipe estimate from IFCT 2017 raw ingredients (chickpea flour, oil) - fried chickpea flour strings, no lab value found",
+      "changed": false,
+      "recipeEstimate": true
+    },
+    {
+      "id": 115,
+      "name": "Khakhra",
+      "old": {
+        "calories": "90",
+        "protein": "3g",
+        "carbs": "16g",
+        "fats": "1.5g"
+      },
+      "new": {
+        "calories": 90,
+        "protein": "3g",
+        "carbs": "16g",
+        "fats": "1.5g"
+      },
+      "source": "Recipe estimate from IFCT 2017 A019 atta - roasted whole wheat cracker, no lab value found",
+      "changed": false,
+      "recipeEstimate": true
+    },
+    {
+      "id": 116,
+      "name": "Bhakarwadi",
+      "old": {
+        "calories": "150",
+        "protein": "2.5g",
+        "carbs": "18g",
+        "fats": "8g"
+      },
+      "new": {
+        "calories": 150,
+        "protein": "2.5g",
+        "carbs": "18g",
+        "fats": "8g"
+      },
+      "source": "Recipe estimate from IFCT 2017 raw ingredients (atta, chickpea flour, coconut, oil) - fried roll snack, no lab value found",
+      "changed": false,
+      "recipeEstimate": true
+    },
+    {
+      "id": 117,
+      "name": "Jhal Muri",
+      "old": {
+        "calories": "140",
+        "protein": "3g",
+        "carbs": "22g",
+        "fats": "4g"
+      },
+      "new": {
+        "calories": 140,
+        "protein": "3g",
+        "carbs": "22g",
+        "fats": "4g"
+      },
+      "source": "Recipe estimate from IFCT 2017 raw ingredients (puffed rice, vegetables, spices, mustard oil) - puffed rice snack, no lab value found",
+      "changed": false,
+      "recipeEstimate": true
+    },
+    {
+      "id": 118,
+      "name": "Chana Chaat",
+      "old": {
+        "calories": "190",
+        "protein": "8g",
+        "carbs": "30g",
+        "fats": "3g"
+      },
+      "new": {
+        "calories": 190,
+        "protein": "8g",
+        "carbs": "30g",
+        "fats": "3g"
+      },
+      "source": "Recipe estimate from IFCT 2017 B020 rajma/chickpeas + vegetables + spices - boiled chickpea snack, no lab value found",
+      "changed": false,
+      "recipeEstimate": true
+    },
+    {
+      "id": 119,
+      "name": "Paneer Tikka",
+      "old": {
+        "calories": "180",
+        "protein": "12g",
+        "carbs": "6g",
+        "fats": "12g"
+      },
+      "new": {
+        "calories": 180,
+        "protein": "12g",
+        "carbs": "6g",
+        "fats": "12g"
+      },
+      "source": "Recipe estimate from IFCT 2017 L003 paneer + spices + oil for grilling - grilled snack, no lab value found",
+      "changed": false,
+      "recipeEstimate": true
+    },
+    {
+      "id": 120,
+      "name": "Veg Cutlet",
+      "old": {
+        "calories": "160",
+        "protein": "3g",
+        "carbs": "22g",
+        "fats": "7g"
+      },
+      "new": {
+        "calories": 160,
+        "protein": "3g",
+        "carbs": "22g",
+        "fats": "7g"
+      },
+      "source": "Recipe estimate from IFCT 2017 raw ingredients (mixed vegetables, potato, bread crumbs, oil) - pan-fried cutlet, no lab value found",
+      "changed": false,
+      "recipeEstimate": true
+    }
+  ]
+}

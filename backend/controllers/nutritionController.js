@@ -22,25 +22,30 @@ export const searchFood = async (req, res) => {
       return res.status(400).json({ message: 'Search query is required' });
     }
 
-    const cleanQuery = q.trim().toLowerCase();
+    const aliasMap = { daal: 'dal', dhal: 'dal', chole: 'chhole', chholle: 'chhole', dahi: 'curd', yogurt: 'curd', yoghurt: 'curd' };
+    const normalize = (s) => {
+      let t = String(s || '').trim().toLowerCase();
+      Object.keys(aliasMap).forEach(k => { t = t.replace(new RegExp('\\\\b' + k + '\\\\b', 'g'), aliasMap[k]); });
+      return t;
+    };
+    const cleanQuery = normalize(q);
 
-    // 1. Try exact match in local database
-    let food = nutritionDb.find(item => item.name.toLowerCase() === cleanQuery);
+    const matchesLocal = (item, query) => {
+      const nameLower = item.name.toLowerCase();
+      if (nameLower === query) return true;
+      if (Array.isArray(item.aliases) && item.aliases.some(a => String(a).toLowerCase().trim() === query)) return true;
+      const queryWords = query.split(/[^a-z0-9]/).filter(Boolean);
+      const isPhraseInQuery = query.includes(nameLower);
+      if (isPhraseInQuery && nameLower.length <= 4) return queryWords.includes(nameLower);
+      return isPhraseInQuery || nameLower.includes(query);
+    };
 
-    // 2. Try partial match or natural questions (e.g. "Is Samosa Healthy?")
+    // 1. Try exact match in local database (name or aliases)
+    let food = nutritionDb.find(item => item.name.toLowerCase() === cleanQuery || (Array.isArray(item.aliases) && item.aliases.some(a => String(a).toLowerCase().trim() === cleanQuery)));
+
+    // 2. Try partial match or natural questions
     if (!food) {
-      const queryWords = cleanQuery.split(/[^a-z0-9]/).filter(Boolean);
-      food = nutritionDb.find(item => {
-        const nameLower = item.name.toLowerCase();
-        const isPhraseInQuery = cleanQuery.includes(nameLower);
-        
-        // Prevent false positives on short words (e.g. "tea" in "teacher", "egg" in "veggie")
-        if (isPhraseInQuery && nameLower.length <= 4) {
-          return queryWords.includes(nameLower);
-        }
-        
-        return isPhraseInQuery || nameLower.includes(cleanQuery);
-      });
+      food = nutritionDb.find(item => matchesLocal(item, cleanQuery));
     }
 
     // 3. If found locally, return it immediately
@@ -76,11 +81,14 @@ export const searchFood = async (req, res) => {
     const systemPrompt = `You are a nutrition assistant.
 Analyze the food item requested by the user.
 Return a JSON object with top-level keys:
+- "isFood": boolean (true if the query is a real food/drink/meal, false otherwise)
 - "name": Food Name (string)
 - "calories": number (e.g. 250)
 - "protein": string or number (e.g. "8g" or 8)
 - "carbs": string or number (e.g. "40g" or 40)
 - "fats": string or number (e.g. "10g" or 10)
+- "unit": "g" or "ml"; use "ml" for beverages and liquids, otherwise "g"
+- Nutrition values must be for 100 of the returned unit (per 100 ml or per 100 g)
 - "healthRating": number (1 to 10)
 - "recommendation": concise recommendation under 15 words
 
@@ -113,6 +121,10 @@ Return ONLY valid JSON. Do not include markdown code blocks or explanations.`;
 
       const parsedData = JSON.parse(cleanText);
 
+      if (parsedData.isFood === false) {
+        return res.status(404).json({ message: 'Food not recognized. Check the spelling.' });
+      }
+
       const formatMacro = (val) => {
         if (val === undefined || val === null) return "0g";
         const str = String(val).trim();
@@ -133,6 +145,7 @@ Return ONLY valid JSON. Do not include markdown code blocks or explanations.`;
       const healthRating = Math.max(1, Math.min(10, Math.round(Number(rawRating) || 5)));
       
       const recommendation = parsedData.recommendation || "Consume in moderation as part of a balanced diet.";
+      const unit = String(parsedData.unit || (/beverage|drink|juice|water|tea|coffee|milk|shake|smoothie|lassi|soup/i.test(`${name} ${parsedData.category || ''}`) ? 'ml' : 'g')).toLowerCase() === 'ml' ? 'ml' : 'g';
 
       let alternatives = [];
       if (healthRating < 7) {
@@ -146,6 +159,7 @@ Return ONLY valid JSON. Do not include markdown code blocks or explanations.`;
         data: {
           id: Date.now(),
           name,
+          unit,
           category: parsedData.category || 'AI Analysis',
           calories: isNaN(calories) ? 100 : calories,
           protein,

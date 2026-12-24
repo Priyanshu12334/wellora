@@ -1,0 +1,578 @@
+{
+  "batch": 3,
+  "range": "ids 61-90 (Indian Meals - cooked dishes)",
+  "verified": [
+    {
+      "id": 61,
+      "name": "Rice",
+      "old": {
+        "calories": "130",
+        "protein": "2.7g",
+        "carbs": "28g",
+        "fats": "0.3g"
+      },
+      "new": {
+        "calories": 130,
+        "protein": "2.7g",
+        "carbs": "28g",
+        "fats": "0.3g"
+      },
+      "source": "USDA FoodData Central - Rice, white, long-grain, cooked (per 100g); IFCT 2017 A015 raw rice 356 kcal/100g raw ~2.98x weight gain on cooking",
+      "changed": false,
+      "recipeEstimate": false
+    },
+    {
+      "id": 62,
+      "name": "Dal",
+      "old": {
+        "calories": "150",
+        "protein": "9g",
+        "carbs": "22g",
+        "fats": "2.5g"
+      },
+      "new": {
+        "calories": 66,
+        "protein": "4.3g",
+        "carbs": "11g",
+        "fats": "0.3g"
+      },
+      "source": "Calculated from IFCT 2017 B021 toor dal (raw 331 kcal/100g) boiled ~2.98x weight gain = ~66 kcal/100g cooked; corroborated by ultrafit360 plain cooked dal 66 kcal/100g",
+      "changed": true,
+      "recipeEstimate": false
+    },
+    {
+      "id": 63,
+      "name": "Roti",
+      "old": {
+        "calories": "104",
+        "protein": "3.5g",
+        "carbs": "22g",
+        "fats": "0.5g"
+      },
+      "new": {
+        "calories": 241,
+        "protein": "8g",
+        "carbs": "57g",
+        "fats": "1.2g"
+      },
+      "source": "Swastya.ai worked from IFCT 2017 A019 atta + USDA chapati water content - plain chapati/roti cooked per 100g: 241 kcal, 8g P, 57g C, 1.2g F",
+      "changed": true,
+      "recipeEstimate": false
+    }
+  ],
+  "unverified": [
+    {
+      "id": 64,
+      "name": "Paneer Masala",
+      "old": {
+        "calories": "310",
+        "protein": "14g",
+        "carbs": "12g",
+        "fats": "23g"
+      },
+      "new": {
+        "calories": 310,
+        "protein": "14g",
+        "carbs": "12g",
+        "fats": "23g"
+      },
+      "source": "Recipe estimate from IFCT 2017 raw ingredients (paneer L003, onion, tomato, oil) - composite cooked dish, no lab value found; values per 100g cooked dish estimate",
+      "changed": false,
+      "recipeEstimate": true
+    },
+    {
+      "id": 65,
+      "name": "Rajma Chawal",
+      "old": {
+        "calories": "420",
+        "protein": "15g",
+        "carbs": "75g",
+        "fats": "5g"
+      },
+      "new": {
+        "calories": 160,
+        "protein": "6g",
+        "carbs": "29g",
+        "fats": "2g"
+      },
+      "source": "Recipe estimate from IFCT 2017 raw ingredients (rajma B020, rice A015, oil) - composite cooked dish, no lab value found",
+      "changed": true,
+      "recipeEstimate": true
+    },
+    {
+      "id": 66,
+      "name": "Chole Bhature",
+      "old": {
+        "calories": "650",
+        "protein": "12g",
+        "carbs": "80g",
+        "fats": "30g"
+      },
+      "new": {
+        "calories": 260,
+        "protein": "6g",
+        "carbs": "34g",
+        "fats": "11g"
+      },
+      "source": "Recipe estimate from IFCT 2017 raw ingredients (chickpeas B006, atta A019, oil for frying) - composite cooked dish, no lab value found",
+      "changed": true,
+      "recipeEstimate": true
+    },
+    {
+      "id": 67,
+      "name": "Khichdi",
+      "old": {
+        "calories": "250",
+        "protein": "8g",
+        "carbs": "48g",
+        "fats": "3g"
+      },
+      "new": {
+        "calories": 130,
+        "protein": "4g",
+        "carbs": "25g",
+        "fats": "2g"
+      },
+      "source": "Recipe estimate from IFCT 2017 raw ingredients (rice A015, moong dal B010, ghee) - composite cooked dish, no lab value found",
+      "changed": true,
+      "recipeEstimate": true
+    },
+    {
+      "id": 68,
+      "name": "Vegetable Biryani",
+      "old": {
+        "calories": "350",
+        "protein": "8g",
+        "carbs": "62g",
+        "fats": "8g"
+      },
+      "new": {
+        "calories": 180,
+        "protein": "5g",
+        "carbs": "31g",
+        "fats": "4g"
+      },
+      "source": "Recipe estimate from IFCT 2017 raw ingredients (rice A015, mixed vegetables, oil) - composite cooked dish, no lab value found",
+      "changed": true,
+      "recipeEstimate": true
+    },
+    {
+      "id": 69,
+      "name": "Chicken Biryani",
+      "old": {
+        "calories": "480",
+        "protein": "24g",
+        "carbs": "68g",
+        "fats": "12g"
+      },
+      "new": {
+        "calories": 220,
+        "protein": "11g",
+        "carbs": "32g",
+        "fats": "6g"
+      },
+      "source": "Recipe estimate from IFCT 2017 raw ingredients (rice A015, chicken, oil) - composite cooked dish, no lab value found",
+      "changed": true,
+      "recipeEstimate": true
+    },
+    {
+      "id": 70,
+      "name": "Palak Paneer",
+      "old": {
+        "calories": "220",
+        "protein": "12g",
+        "carbs": "8g",
+        "fats": "16g"
+      },
+      "new": {
+        "calories": 120,
+        "protein": "7g",
+        "carbs": "6g",
+        "fats": "8g"
+      },
+      "source": "Recipe estimate from IFCT 2017 raw ingredients (spinach C033, paneer L003, oil) - composite cooked dish, no lab value found",
+      "changed": true,
+      "recipeEstimate": true
+    },
+    {
+      "id": 71,
+      "name": "Aloo Gobi",
+      "old": {
+        "calories": "150",
+        "protein": "3g",
+        "carbs": "18g",
+        "fats": "7g"
+      },
+      "new": {
+        "calories": 90,
+        "protein": "2g",
+        "carbs": "13g",
+        "fats": "4g"
+      },
+      "source": "Recipe estimate from IFCT 2017 raw ingredients (potato F006, cauliflower D036, oil) - composite cooked dish, no lab value found",
+      "changed": true,
+      "recipeEstimate": true
+    },
+    {
+      "id": 72,
+      "name": "Bhindi Masala",
+      "old": {
+        "calories": "120",
+        "protein": "2.5g",
+        "carbs": "12g",
+        "fats": "6g"
+      },
+      "new": {
+        "calories": 80,
+        "protein": "2g",
+        "carbs": "9g",
+        "fats": "5g"
+      },
+      "source": "Recipe estimate from IFCT 2017 raw ingredients (ladies finger D056, onion, tomato, oil) - composite cooked dish, no lab value found",
+      "changed": true,
+      "recipeEstimate": true
+    },
+    {
+      "id": 73,
+      "name": "Kadhi Pakoda",
+      "old": {
+        "calories": "290",
+        "protein": "8g",
+        "carbs": "32g",
+        "fats": "14g"
+      },
+      "new": {
+        "calories": 160,
+        "protein": "5g",
+        "carbs": "18g",
+        "fats": "8g"
+      },
+      "source": "Recipe estimate from IFCT 2017 raw ingredients (curd L152, chickpea flour, oil) - composite cooked dish, no lab value found",
+      "changed": true,
+      "recipeEstimate": true
+    },
+    {
+      "id": 74,
+      "name": "Butter Chicken",
+      "old": {
+        "calories": "490",
+        "protein": "30g",
+        "carbs": "14g",
+        "fats": "35g"
+      },
+      "new": {
+        "calories": 250,
+        "protein": "16g",
+        "carbs": "9g",
+        "fats": "16g"
+      },
+      "source": "Recipe estimate from IFCT 2017 raw ingredients (chicken, cream, butter, tomato) - composite cooked dish, no lab value found",
+      "changed": true,
+      "recipeEstimate": true
+    },
+    {
+      "id": 75,
+      "name": "Fish Curry",
+      "old": {
+        "calories": "280",
+        "protein": "26g",
+        "carbs": "6g",
+        "fats": "16g"
+      },
+      "new": {
+        "calories": 150,
+        "protein": "14g",
+        "carbs": "5g",
+        "fats": "8g"
+      },
+      "source": "Recipe estimate from IFCT 2017 raw ingredients (fish, coconut, oil) - composite cooked dish, no lab value found",
+      "changed": true,
+      "recipeEstimate": true
+    },
+    {
+      "id": 76,
+      "name": "Chicken Tikka",
+      "old": {
+        "calories": "240",
+        "protein": "32g",
+        "carbs": "4g",
+        "fats": "10g"
+      },
+      "new": {
+        "calories": 180,
+        "protein": "24g",
+        "carbs": "3g",
+        "fats": "8g"
+      },
+      "source": "Recipe estimate from IFCT 2017 raw ingredients (chicken, yogurt, spices) - composite cooked dish, no lab value found",
+      "changed": true,
+      "recipeEstimate": true
+    },
+    {
+      "id": 77,
+      "name": "Egg Curry",
+      "old": {
+        "calories": "260",
+        "protein": "13g",
+        "carbs": "8g",
+        "fats": "18g"
+      },
+      "new": {
+        "calories": 150,
+        "protein": "9g",
+        "carbs": "6g",
+        "fats": "10g"
+      },
+      "source": "Recipe estimate from IFCT 2017 raw ingredients (egg, onion, tomato, oil) - composite cooked dish, no lab value found",
+      "changed": true,
+      "recipeEstimate": true
+    },
+    {
+      "id": 78,
+      "name": "Sambhar",
+      "old": {
+        "calories": "110",
+        "protein": "4g",
+        "carbs": "18g",
+        "fats": "2g"
+      },
+      "new": {
+        "calories": 60,
+        "protein": "2g",
+        "carbs": "10g",
+        "fats": "1g"
+      },
+      "source": "Recipe estimate from IFCT 2017 raw ingredients (toor dal B021, mixed vegetables, tamarind) - composite cooked dish, no lab value found",
+      "changed": true,
+      "recipeEstimate": true
+    },
+    {
+      "id": 79,
+      "name": "Rasam",
+      "old": {
+        "calories": "60",
+        "protein": "1.5g",
+        "carbs": "10g",
+        "fats": "1.5g"
+      },
+      "new": {
+        "calories": 35,
+        "protein": "1g",
+        "carbs": "6g",
+        "fats": "1g"
+      },
+      "source": "Recipe estimate from IFCT 2017 raw ingredients (toor dal B021, tomato, spices) - composite cooked dish, no lab value found",
+      "changed": true,
+      "recipeEstimate": true
+    },
+    {
+      "id": 80,
+      "name": "Masala Dosa",
+      "old": {
+        "calories": "350",
+        "protein": "6g",
+        "carbs": "55g",
+        "fats": "12g"
+      },
+      "new": {
+        "calories": 180,
+        "protein": "4g",
+        "carbs": "29g",
+        "fats": "6g"
+      },
+      "source": "Recipe estimate from IFCT 2017 raw ingredients (rice A015, urad dal B003, potato F006, oil) - composite cooked dish, no lab value found",
+      "changed": true,
+      "recipeEstimate": true
+    },
+    {
+      "id": 81,
+      "name": "Uttapam",
+      "old": {
+        "calories": "260",
+        "protein": "6g",
+        "carbs": "45g",
+        "fats": "6g"
+      },
+      "new": {
+        "calories": 150,
+        "protein": "4g",
+        "carbs": "25g",
+        "fats": "4g"
+      },
+      "source": "Recipe estimate from IFCT 2017 raw ingredients (rice A015, urad dal B003, vegetables, oil) - composite cooked dish, no lab value found",
+      "changed": true,
+      "recipeEstimate": true
+    },
+    {
+      "id": 82,
+      "name": "Veg Pulao",
+      "old": {
+        "calories": "280",
+        "protein": "6g",
+        "carbs": "52g",
+        "fats": "5g"
+      },
+      "new": {
+        "calories": 160,
+        "protein": "4g",
+        "carbs": "29g",
+        "fats": "3g"
+      },
+      "source": "Recipe estimate from IFCT 2017 raw ingredients (rice A015, mixed vegetables, oil, ghee) - composite cooked dish, no lab value found",
+      "changed": true,
+      "recipeEstimate": true
+    },
+    {
+      "id": 83,
+      "name": "Paneer Bhurji",
+      "old": {
+        "calories": "240",
+        "protein": "15g",
+        "carbs": "6g",
+        "fats": "18g"
+      },
+      "new": {
+        "calories": 150,
+        "protein": "10g",
+        "carbs": "5g",
+        "fats": "10g"
+      },
+      "source": "Recipe estimate from IFCT 2017 raw ingredients (paneer L003, onion, tomato, oil) - composite cooked dish, no lab value found",
+      "changed": true,
+      "recipeEstimate": true
+    },
+    {
+      "id": 84,
+      "name": "Aloo Methi",
+      "old": {
+        "calories": "160",
+        "protein": "3.5g",
+        "carbs": "20g",
+        "fats": "7g"
+      },
+      "new": {
+        "calories": 100,
+        "protein": "3g",
+        "carbs": "14g",
+        "fats": "4g"
+      },
+      "source": "Recipe estimate from IFCT 2017 raw ingredients (potato F006, fenugreek leaves C020, oil) - composite cooked dish, no lab value found",
+      "changed": true,
+      "recipeEstimate": true
+    },
+    {
+      "id": 85,
+      "name": "Egg Bhurji",
+      "old": {
+        "calories": "220",
+        "protein": "14g",
+        "carbs": "4g",
+        "fats": "16g"
+      },
+      "new": {
+        "calories": 140,
+        "protein": "10g",
+        "carbs": "3g",
+        "fats": "10g"
+      },
+      "source": "Recipe estimate from IFCT 2017 raw ingredients (egg, onion, tomato, oil) - composite cooked dish, no lab value found",
+      "changed": true,
+      "recipeEstimate": true
+    },
+    {
+      "id": 86,
+      "name": "Curd Rice",
+      "old": {
+        "calories": "230",
+        "protein": "6g",
+        "carbs": "38g",
+        "fats": "5g"
+      },
+      "new": {
+        "calories": 130,
+        "protein": "4g",
+        "carbs": "22g",
+        "fats": "3g"
+      },
+      "source": "Recipe estimate from IFCT 2017 raw ingredients (rice A015, curd L152) - composite cooked dish, no lab value found",
+      "changed": true,
+      "recipeEstimate": true
+    },
+    {
+      "id": 87,
+      "name": "Lemon Rice",
+      "old": {
+        "calories": "270",
+        "protein": "5g",
+        "carbs": "48g",
+        "fats": "6g"
+      },
+      "new": {
+        "calories": 160,
+        "protein": "3g",
+        "carbs": "29g",
+        "fats": "4g"
+      },
+      "source": "Recipe estimate from IFCT 2017 raw ingredients (rice A015, lemon, oil, peanuts) - composite cooked dish, no lab value found",
+      "changed": true,
+      "recipeEstimate": true
+    },
+    {
+      "id": 88,
+      "name": "Pongal",
+      "old": {
+        "calories": "320",
+        "protein": "8g",
+        "carbs": "54g",
+        "fats": "8g"
+      },
+      "new": {
+        "calories": 180,
+        "protein": "5g",
+        "carbs": "31g",
+        "fats": "4g"
+      },
+      "source": "Recipe estimate from IFCT 2017 raw ingredients (rice A015, moong dal B010, ghee) - composite cooked dish, no lab value found",
+      "changed": true,
+      "recipeEstimate": true
+    },
+    {
+      "id": 89,
+      "name": "Sarson Ka Saag",
+      "old": {
+        "calories": "140",
+        "protein": "4g",
+        "carbs": "12g",
+        "fats": "8g"
+      },
+      "new": {
+        "calories": 90,
+        "protein": "4g",
+        "carbs": "8g",
+        "fats": "5g"
+      },
+      "source": "Recipe estimate from IFCT 2017 raw ingredients (mustard greens, maize flour, ghee) - composite cooked dish, no lab value found",
+      "changed": true,
+      "recipeEstimate": true
+    },
+    {
+      "id": 90,
+      "name": "Makki Di Roti",
+      "old": {
+        "calories": "150",
+        "protein": "3g",
+        "carbs": "28g",
+        "fats": "2.5g"
+      },
+      "new": {
+        "calories": 260,
+        "protein": "6g",
+        "carbs": "50g",
+        "fats": "4g"
+      },
+      "source": "Recipe estimate from IFCT 2017 raw ingredients (maize flour) - composite cooked dish, no lab value found",
+      "changed": true,
+      "recipeEstimate": true
+    }
+  ]
+}
