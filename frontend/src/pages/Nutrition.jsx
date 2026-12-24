@@ -15,13 +15,11 @@ const Nutrition = () => {
   };
   const [selectedLogDate, setSelectedLogDate] = useState(getKolkataToday);
   const todayLogDate = getKolkataToday();
-  const yesterdayLogDate = shiftDate(todayLogDate, -1);
+  const [earliestLogDate, setEarliestLogDate] = useState(todayLogDate);
   const logTitle = selectedLogDate === todayLogDate
     ? "Today's log"
-    : selectedLogDate === yesterdayLogDate
-      ? "Yesterday's log"
-      : new Intl.DateTimeFormat('en', { timeZone: 'UTC', year: 'numeric', month: 'long', day: 'numeric' })
-        .format(new Date(`${selectedLogDate}T00:00:00.000Z`));
+    : `Log · ${new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', day: 'numeric', month: 'short', year: 'numeric' })
+        .format(new Date(`${selectedLogDate}T00:00:00.000Z`))}`;
   const [query, setQuery] = useState('');
   const [searchLoading, setSearchLoading] = useState(false);
   const [suggestionLoading, setSuggestionLoading] = useState(true);
@@ -52,10 +50,30 @@ const Nutrition = () => {
   const getDisplayedQuantity = item => item.unit === '100g' ? Number(item.portion) * 100 : Number(item.portion);
 
   const refreshFoodLog = async (date = selectedLogDate) => {
-    try { const res = await api.get(`/nutrition/log?date=${encodeURIComponent(date)}`); setLogs(res.data.logs || []); setUsuals(res.data.usuals || []); }
-    catch (err) { console.error('Failed to load food log', err); }
+    try {
+      const res = await api.get(`/nutrition/log?date=${encodeURIComponent(date)}`);
+      setLogs(res.data.logs || []);
+      setUsuals(res.data.usuals || []);
+      if (res.data.earliestDate) setEarliestLogDate(res.data.earliestDate);
+    } catch (err) {
+      console.error('Failed to load food log', err);
+      const earliest = err.response?.data?.earliestDate;
+      if (err.response?.status === 403 && earliest) {
+        setEarliestLogDate(earliest);
+        setSelectedLogDate(current => current < earliest ? earliest : current);
+      }
+    }
   };
   useEffect(() => { refreshFoodLog(selectedLogDate); }, [selectedLogDate]);
+
+  const navigateLogDay = (amount) => {
+    setSelectedLogDate(current => {
+      const next = shiftDate(current, amount);
+      if (amount < 0 && earliestLogDate && next < earliestLogDate) return current;
+      if (amount > 0 && next > todayLogDate) return current;
+      return next;
+    });
+  };
 
   const addFood = async (food, amount = 1) => {
     try {
@@ -310,7 +328,7 @@ const Nutrition = () => {
             </motion.div>
           )}
 
-          <div className="glass-card p-6 space-y-4"><div className="space-y-2"><div className="flex items-center justify-between gap-3"><h3 className="font-bold text-lg text-text-sky">{logTitle}</h3><div className="flex items-center gap-1"><button onClick={() => setSelectedLogDate(current => shiftDate(current, -1))} aria-label="View previous day" className="p-2 rounded-lg text-text-secondary hover:text-sky-600 hover:bg-surface cursor-pointer"><ChevronLeft className="w-4 h-4" /></button><button onClick={() => setSelectedLogDate(current => shiftDate(current, 1))} disabled={selectedLogDate >= todayLogDate} aria-label="View next day" className="p-2 rounded-lg text-text-secondary hover:text-sky-600 hover:bg-surface cursor-pointer disabled:cursor-not-allowed disabled:opacity-40"><ChevronRight className="w-4 h-4" /></button></div></div><div className="flex items-center justify-between gap-2"><div className="whitespace-nowrap sm:px-3 sm:py-1 sm:text-lg sm:font-semibold rounded-full bg-sky-100 px-3 py-1 text-xs font-semibold text-slate-700"><span>{logs.length} {logs.length === 1 ? 'item' : 'items'}</span><span className="font-bold text-sky-900">· {Math.round(logs.reduce((sum, item) => sum + item.calories, 0))} kcal</span></div><div className="flex items-center gap-1">{lastAdded && selectedLogDate === todayLogDate && <button onClick={() => removeLog(lastAdded)} className="flex items-center gap-1 text-xs text-sky-600 font-semibold cursor-pointer"><RotateCcw className="w-3.5 h-3.5 cursor-pointer" /> Undo</button>}</div></div></div>{logs.length === 0 ? <p className="text-sm text-text-secondary">No foods logged for this date.</p> : <div className="space-y-2">{logs.map(item => <div key={item._id} className="flex items-center justify-between gap-3 p-3 bg-surface rounded-xl"><div><div className="text-sm font-semibold text-text-sky"><span className="capitalize">{item.name}</span> <span className="text-xs text-text-secondary font-normal">· {getDisplayedQuantity(item)} {getItemUnit(item)}</span></div><div className="text-xs text-text-secondary mt-1">{item.calories} kcal · P {item.protein}g · C {item.carbs}g · F {item.fats}g</div></div><button onClick={() => removeLog(item._id)} aria-label={`Delete ${item.name}`} className="p-2 text-text-secondary hover:text-rose-500 cursor-pointer"><Trash2 className="w-4 h-4 cursor-pointer" /></button></div>)}</div>}</div>
+          <div className="glass-card p-6 space-y-4"><div className="space-y-2"><div className="flex items-center justify-between gap-3"><h3 className="font-bold text-lg text-text-sky">{logTitle}</h3><div className="flex items-center gap-1"><button onClick={() => navigateLogDay(-1)} disabled={!earliestLogDate || selectedLogDate <= earliestLogDate} aria-label="View previous day" className="p-2 rounded-lg text-text-secondary hover:text-sky-600 hover:bg-surface cursor-pointer disabled:cursor-not-allowed disabled:opacity-40"><ChevronLeft className="w-4 h-4" /></button><button onClick={() => navigateLogDay(1)} disabled={selectedLogDate >= todayLogDate} aria-label="View next day" className="p-2 rounded-lg text-text-secondary hover:text-sky-600 hover:bg-surface cursor-pointer disabled:cursor-not-allowed disabled:opacity-40"><ChevronRight className="w-4 h-4" /></button></div></div><div className="flex items-center justify-between gap-2"><div className="whitespace-nowrap sm:px-3 sm:py-1 sm:text-lg sm:font-semibold rounded-full bg-sky-100 px-3 py-1 text-xs font-semibold text-slate-700"><span>{logs.length} {logs.length === 1 ? 'item' : 'items'}</span><span className="font-bold text-sky-900">· {Math.round(logs.reduce((sum, item) => sum + item.calories, 0))} kcal</span></div><div className="flex items-center gap-1">{lastAdded && selectedLogDate === todayLogDate && <button onClick={() => removeLog(lastAdded)} className="flex items-center gap-1 text-xs text-sky-600 font-semibold cursor-pointer"><RotateCcw className="w-3.5 h-3.5 cursor-pointer" /> Undo</button>}</div></div></div>{logs.length === 0 ? <p className="text-sm text-text-secondary">No foods logged for this date.</p> : <div className="space-y-2">{logs.map(item => <div key={item._id} className="flex items-center justify-between gap-3 p-3 bg-surface rounded-xl"><div><div className="text-sm font-semibold text-text-sky"><span className="capitalize">{item.name}</span> <span className="text-xs text-text-secondary font-normal">· {getDisplayedQuantity(item)} {getItemUnit(item)}</span></div><div className="text-xs text-text-secondary mt-1">{item.calories} kcal · P {item.protein}g · C {item.carbs}g · F {item.fats}g</div></div><button onClick={() => removeLog(item._id)} aria-label={`Delete ${item.name}`} className="p-2 text-text-secondary hover:text-rose-500 cursor-pointer"><Trash2 className="w-4 h-4 cursor-pointer" /></button></div>)}</div>}</div>
         </div>
 
         {/* Right Section: Meal Suggestions (Featured Recommendation Card) */}
