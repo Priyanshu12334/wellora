@@ -123,6 +123,7 @@ const MoodParticles = ({ mood, active }) => {
 const Mood = () => {
   const { cache, getMoodData, setCache } = useData();
   const [loading, setLoading] = useState(!cache.mood);
+  const [showAllHistory, setShowAllHistory] = useState(false);
   const [saving, setSaving] = useState(false);
 
   // Which mood is currently playing its feedback animation
@@ -233,11 +234,12 @@ const Mood = () => {
 
   // ── Render ─────────────────────────────────────────────────────────────────
   return (
-    <div className="space-y-6 max-w-2xl mx-auto w-full">
+    <div className="space-y-6 max-w-4xl mx-auto w-full">
       <div className="flex justify-between items-center">
         <h2 className="text-lg sm:text-2xl font-bold flex items-center gap-2">
           <Smile className="text-orange-500 h-5 w-5 sm:h-6 sm:w-6"/> Mood Tracking
         </h2>
+        <div className="flex items-center gap-3">
         <button
           onClick={resetToday}
           disabled={loading}
@@ -245,6 +247,12 @@ const Mood = () => {
         >
           <RotateCcw className="w-4 h-4" /> Reset Today
         </button>
+        {history.length > 0 && !loading && (
+          <button onClick={clearHistory} className="flex items-center gap-2 text-xs sm:text-sm text-text-secondary hover:text-red-500 transition-colors cursor-pointer">
+            <RotateCcw className="w-4 h-4" /> Clear History
+          </button>
+        )}
+        </div>
       </div>
 
       {loading ? (
@@ -314,14 +322,9 @@ const Mood = () => {
       )}
 
       <div className="mt-8">
-        <div className="flex justify-between items-center mb-4">
-          <h3 className="font-bold text-lg">Recent History</h3>
-          {history.length > 0 && !loading && (
-            <button onClick={clearHistory} className="flex items-center gap-2 text-sm text-text-secondary hover:text-red-500 transition-colors cursor-pointer">
-              <RotateCcw className="w-4 h-4" /> Clear History
-            </button>
-          )}
-        </div>
+         <div className="flex justify-between items-center mb-4">
+           <h3 className="font-bold text-lg">Recent History</h3>
+         </div>
 
         {loading ? (
           <SkeletonLogList />
@@ -330,30 +333,37 @@ const Mood = () => {
             {history.length === 0 ? (
               <p className="text-text-secondary text-center py-4 bg-background /50 rounded-xl">No mood history found.</p>
             ) : (
-              history.slice().reverse().map((log) => {
-                const moodConfig = moodMap[log.mood] || moodMap.Neutral;
-                return (
-                  <div key={log._id} className="flex justify-between items-center p-4 bg-card rounded-xl shadow-sm border border-border-color transition-all duration-200 hover:shadow-md">
-                    <div className="flex items-center gap-3">
-                      <img src={moodConfig.iconUrl} alt={log.mood} className="w-7 h-7 object-contain shrink-0" />
-                      <span className="font-semibold text-text-sky">{log.mood}</span>
-                    </div>
-                    <div className="text-right flex items-center gap-4">
-                      <div>
-                        <p className="text-sm font-medium text-text-secondary">
-                          {new Date(log.date).toLocaleDateString()}
-                        </p>
-                        <p className="text-xs text-text-secondary">
-                          {new Date(log.date).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
-                        </p>
+              <>
+                {history.slice().reverse().slice(0, showAllHistory ? history.length : 7).map((log) => {
+                  const moodConfig = moodMap[log.mood] || moodMap.Neutral;
+                  return (
+                    <div key={log._id} className="flex justify-between items-center p-4 bg-card rounded-xl shadow-sm border border-border-color transition-all duration-200 hover:shadow-md">
+                      <div className="flex items-center gap-3">
+                        <img src={moodConfig.iconUrl} alt={log.mood} className="w-7 h-7 object-contain shrink-0" />
+                        <span className="font-semibold text-text-sky">{log.mood}</span>
                       </div>
-                      <button onClick={() => deleteMood(log._id)} className="p-2 text-text-secondary hover:text-red-500 transition-colors rounded-lg hover:bg-red-50 cursor-pointer">
-                        <Trash2 className="w-4 h-4" />
-                      </button>
+                      <div className="text-right flex items-center gap-4">
+                        <div>
+                          <p className="text-sm font-medium text-text-secondary">
+                            {new Date(log.date).toLocaleDateString()}
+                          </p>
+                          <p className="text-xs text-text-secondary">
+                            {new Date(log.date).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                          </p>
+                        </div>
+                        <button onClick={() => deleteMood(log._id)} className="p-2 text-text-secondary hover:text-red-500 transition-colors rounded-lg hover:bg-red-50 cursor-pointer">
+                          <Trash2 className="w-4 h-4" />
+                        </button>
+                      </div>
                     </div>
-                  </div>
-                );
-              })
+                  );
+                })}
+                {history.length > 7 && (
+                  <button onClick={() => setShowAllHistory(!showAllHistory)} className="w-full text-sm text-orange-600 cursor-pointer py-2">
+                    {showAllHistory ? 'Show less' : `Show all (${history.length})`}
+                  </button>
+                )}
+              </>
             )}
           </div>
         )}
@@ -363,3 +373,4 @@ const Mood = () => {
 };
 
 export default Mood;
+

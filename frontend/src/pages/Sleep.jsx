@@ -47,6 +47,7 @@ function useAnimatedValue(target, decimals = 1) {
 const Sleep = () => {
   const { cache, getSleepData, setCache } = useData();
   const [loading, setLoading] = useState(!cache.sleep);
+  const [showAllHistory, setShowAllHistory] = useState(false);
 
   const [formData, setFormData] = useState({
     hours: '',
@@ -202,7 +203,7 @@ const Sleep = () => {
 
   // ── Render ─────────────────────────────────────────────────────────────────
   return (
-    <div className="space-y-6 max-w-2xl mx-auto w-full">
+    <div className="space-y-6 max-w-4xl mx-auto w-full">
       <div className="flex justify-between items-center">
         <h2 className="text-lg sm:text-2xl font-bold flex items-center gap-2">
           {/* Moon glows softly for ~1.8s after a successful log */}
@@ -211,6 +212,7 @@ const Sleep = () => {
           />
           Sleep Tracking
         </h2>
+        <div className="flex items-center gap-3">
         <button
           onClick={resetToday}
           disabled={loading}
@@ -218,6 +220,12 @@ const Sleep = () => {
         >
           <RotateCcw className="w-4 h-4" /> Reset Today's Sleep
         </button>
+        {data.history && data.history.length > 0 && !loading && (
+          <button onClick={clearSleepHistory} className="flex items-center gap-2 text-xs sm:text-sm text-text-secondary hover:text-red-500 transition-colors cursor-pointer">
+            <RotateCcw className="w-4 h-4" /> Clear History
+          </button>
+        )}
+        </div>
       </div>
 
       {loading ? (
@@ -233,7 +241,7 @@ const Sleep = () => {
               </h1>
             </div>
             <div className="sm:text-right">
-              <p className="text-sky-200 text-sm mb-1">Goal: {data.goal} hrs</p>
+              <p className="text-white text-sm mb-1">Goal: {data.goal} hrs</p>
               <div className="px-3 py-1 bg-card/20 rounded-full text-sm font-medium inline-block transition-all duration-300">
                 Quality: {data.log ? data.log.quality : '-'}
               </div>
@@ -250,9 +258,7 @@ const Sleep = () => {
       )}
 
       <div className="glass-card p-6 mt-6">
-        <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
-          <Clock className="w-5 h-5 text-[#6366F1]" /> Log Sleep
-        </h3>
+        <h3 className="font-bold text-lg mb-4">Log Sleep</h3>
         <form onSubmit={handleAddSleep} className="space-y-4">
           <div>
             <label className="block text-sm font-medium mb-1 text-text-secondary">Sleep Hours</label>
@@ -270,7 +276,7 @@ const Sleep = () => {
             />
           </div>
           <div>
-            <label className="block text-sm font-medium mb-2 text-text-secondary">Sleep Quality</label>
+            <label className="block text-base font-semibold mb-2 text-black">Sleep Quality</label>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               {[
                 { name: 'Poor', desc: 'Bad sleep' },
@@ -287,16 +293,16 @@ const Sleep = () => {
                     onClick={() => setFormData({ ...formData, quality: q.name })}
                     className={`p-2.5 sm:p-3 rounded-xl text-left transition-all duration-200 cursor-pointer ${
                       isSelected
-                        ? 'bg-[#6366F1] text-white font-bold shadow-lg shadow-indigo-500/25 border border-transparent scale-[1.02]'
+                        ? 'bg-indigo-100 text-indigo-900 font-bold shadow-sm border border-indigo-400 scale-[1.02]'
                         : 'bg-surface text-text-sky border border-border-color hover:border-slate-300 dark:hover:border-slate-700 hover:scale-[1.01]'
                     } ${loading ? 'opacity-50 cursor-not-allowed' : ''}`}
                   >
                     <div className="flex items-center justify-between">
-                      <span className={`font-semibold text-sm ${isSelected ? 'text-white' : 'text-text-sky'}`}>
+                      <span className="font-semibold text-sm text-black">
                         {q.name}
                       </span>
                     </div>
-                    <p className={`text-xs mt-0.5 leading-normal ${isSelected ? 'text-white/90 font-normal' : 'text-text-secondary'}`}>
+                    <p className={`text-xs mt-0.5 leading-normal text-black font-normal`}>
                       {q.desc}
                     </p>
                   </button>
@@ -316,14 +322,9 @@ const Sleep = () => {
 
       {/* Sleep Recent History */}
       <div className="mt-8">
-        <div className="flex justify-between items-center mb-4">
-          <h3 className="font-bold text-lg">Recent History</h3>
-          {data.history && data.history.length > 0 && !loading && (
-            <button onClick={clearSleepHistory} className="flex items-center gap-2 text-sm text-text-secondary hover:text-red-500 transition-colors cursor-pointer">
-              <RotateCcw className="w-4 h-4" /> Clear History
-            </button>
-          )}
-        </div>
+         <div className="flex justify-between items-center mb-4">
+           <h3 className="font-bold text-lg">Recent History</h3>
+         </div>
 
         {loading ? (
           <SkeletonLogList />
@@ -332,7 +333,8 @@ const Sleep = () => {
             {!data.history || data.history.length === 0 ? (
               <p className="text-text-secondary text-center py-4 bg-background/50 rounded-xl">No sleep history found.</p>
             ) : (
-              data.history.slice().reverse().map((log, index) => (
+              <>
+               {data.history.slice().reverse().slice(0, showAllHistory ? data.history.length : 7).map((log, index) => (
                 <div
                   key={log._id}
                   className="flex justify-between items-center p-4 bg-card rounded-xl shadow-sm border border-border-color transition-all duration-200 hover:shadow-md animate-sleep-slide-in"
@@ -361,7 +363,13 @@ const Sleep = () => {
                     </button>
                   </div>
                 </div>
-              ))
+              ))}
+                {data.history.length > 7 && (
+                  <button onClick={() => setShowAllHistory(!showAllHistory)} className="w-full text-sm text-indigo-600 cursor-pointer py-2">
+                    {showAllHistory ? 'Show less' : `Show all (${data.history.length})`}
+                  </button>
+                )}
+              </>
             )}
           </div>
         )}
@@ -371,3 +379,4 @@ const Sleep = () => {
 };
 
 export default Sleep;
+

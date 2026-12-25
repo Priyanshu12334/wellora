@@ -195,7 +195,7 @@ const Nutrition = () => {
               </button>
             </form>
 
-            {usuals.length > 0 && <div className="mt-5"><div className="text-xs font-bold uppercase tracking-wider text-text-secondary mb-2">Your usuals</div><div className="flex flex-wrap gap-2">{usuals.map(item => <div key={item._id} className="inline-flex items-center gap-1 rounded-full bg-white border-2 border-[#0284C7] text-[#0F172A] pl-3 pr-1 py-1 text-xs md:hover:bg-[#F0F9FF] transition-colors"><button onClick={() => addFood(item, getUsualAmount(item))} className="font-semibold text-[#0F172A] cursor-pointer">{item.name} · {getDisplayedQuantity(item)} {getItemUnit(item).toLowerCase()}</button><button onClick={() => removeUsual(item._id)} aria-label={`Remove ${item.name} from usuals`} className="p-1 text-text-secondary hover:text-rose-500 cursor-pointer"><Trash2 className="w-3.5 h-3.5 cursor-pointer text-[#0F172A] hover:text-[#DC2626]" /></button></div>)}</div></div>}
+            {usuals.length > 0 && <div className="mt-5"><div className="text-xs font-bold uppercase tracking-wider text-text-secondary mb-2">Your usuals</div><div className="flex flex-wrap gap-2">{usuals.map(item => <div key={item._id} className="inline-flex items-center gap-1 rounded-full bg-white border border-slate-200 shadow-xs text-[#0F172A] pl-3 pr-1 py-1 text-xs md:hover:bg-slate-50 transition-colors"><button onClick={() => addFood(item, getUsualAmount(item))} className="font-semibold text-[#0F172A] cursor-pointer">{item.name} · {getDisplayedQuantity(item)} {getItemUnit(item).toLowerCase()}</button><button onClick={() => removeUsual(item._id)} aria-label={`Remove ${item.name} from usuals`} className="p-1 text-text-secondary hover:text-rose-500 cursor-pointer"><Trash2 className="w-3.5 h-3.5 cursor-pointer text-[#0F172A] hover:text-[#DC2626]" /></button></div>)}</div></div>}
 
             {errorText && (
               <p className="text-sm text-center text-rose-500 mt-4 font-medium">
@@ -272,7 +272,7 @@ const Nutrition = () => {
                   </div>
                 </div>
 
-                <div className="flex flex-wrap items-end gap-3"><label className="text-xs font-semibold text-text-secondary">Quantity ({foodResult.unit || 'g'})<input type="text" inputMode="decimal" value={portion} onChange={e => setPortion(e.target.value)} className="block mt-1 w-28 h-10 px-3 py-0 rounded-lg bg-surface border border-border-color text-text-sky" /></label><button disabled={!portionValid} onClick={() => addFood(foodResult, portionGrams / 100)} className="h-10 px-4 w-[170px] flex-1 md:flex-none text-[14px] rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-semibold cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 whitespace-nowrap">Add to today's log</button><button disabled={!portionValid} onClick={saveUsual} className="h-10 px-4 w-[170px] flex-1 md:flex-none text-[14px] rounded-xl bg-surface border border-border-color text-text-sky font-semibold cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 whitespace-nowrap">Save as usual</button></div>
+                <div className="flex flex-wrap items-end gap-3"><label className="text-xs font-semibold text-text-secondary">Quantity ({foodResult.unit || 'g'})<input type="text" inputMode="decimal" value={portion} onChange={e => setPortion(e.target.value)} className="block mt-1 w-28 h-10 px-3 py-0 rounded-lg bg-surface border border-border-color text-text-sky" /></label><button disabled={!portionValid} onClick={() => addFood(foodResult, portionGrams / 100)} className="h-10 px-4 w-[170px] flex-1 md:flex-none text-[14px] rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-semibold cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 whitespace-nowrap">Add to today's log</button><button disabled={!portionValid} onClick={saveUsual} className="h-10 px-4 w-[170px] flex-1 md:flex-none text-[14px] rounded-xl bg-white border border-slate-200 shadow-xs text-text-sky font-semibold cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 whitespace-nowrap">Save as usual</button></div>
 
                 {/* Recommendation Panel */}
                 <div className="p-4 bg-[#FAFAF7] border border-[#E5E7EB] rounded-xl flex items-start gap-3">
@@ -333,7 +333,7 @@ const Nutrition = () => {
 
         {/* Right Section: Meal Suggestions (Featured Recommendation Card) */}
     <div className="space-y-6 max-w-[1460px] mx-auto" style={{ background: '#F8FAFC', backgroundImage: 'radial-gradient(ellipse 80% 40% at 50% 0%, rgba(186,230,253,0.35), transparent), radial-gradient(ellipse 60% 30% at 80% 0%, rgba(187,247,208,0.25), transparent)' }}>
-          <div className="glass-card p-6 bg-gradient-to-br from-sky-600 to-sky-700 text-white relative overflow-hidden">
+          <div className="glass-card p-6 bg-gradient-to-br from-sky-600 to-sky-700 text-white relative overflow-hidden min-h-[430px] sm:min-h-[460px] shrink-0">
             <div className="absolute top-0 right-0 p-6 opacity-10 pointer-events-none">
               <ChefHat className="w-32 h-32" />
             </div>
@@ -373,9 +373,10 @@ const Nutrition = () => {
               {suggestionLoading ? (
                 <div className="animate-pulse space-y-4 pt-2">
                   <div className="h-4 w-2/3 bg-white/20 rounded"></div>
-                  <div className="h-10 bg-white/20 rounded-xl"></div>
-                  <div className="h-10 bg-white/20 rounded-xl"></div>
-                  <div className="h-10 bg-white/20 rounded-xl"></div>
+                    <div className="h-[46px] bg-white/20 rounded-xl"></div>
+                    <div className="h-[46px] bg-white/20 rounded-xl"></div>
+                    <div className="h-[46px] bg-white/20 rounded-xl"></div>
+                    <div className="h-[40px] bg-white/20 rounded-xl"></div>
                 </div>
               ) : suggestions ? (
                 <div className="space-y-4">

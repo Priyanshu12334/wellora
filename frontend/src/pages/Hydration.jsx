@@ -12,6 +12,7 @@ const Hydration = () => {
   const [isSurging, setIsSurging] = useState(false);
   const [activeRippleBtn, setActiveRippleBtn] = useState(null);
   const [wave, setWave] = useState(null);
+  const [showAllHistory, setShowAllHistory] = useState(false);
 
   const fetchHydration = useCallback(async (isRefresh = false) => {
     if (!cache.hydration && !isRefresh) {
@@ -95,6 +96,16 @@ const Hydration = () => {
     }
   };
 
+  const clearHydrationHistory = async () => {
+    if (!window.confirm("Clear all hydration history? This cannot be undone.")) return;
+    try {
+      await api.delete('/hydration/clear');
+      await getHydrationData(true);
+      toast.success('Hydration history cleared');
+    } catch (error) {
+      toast.error('Failed to clear hydration history');
+    }
+  };
   const resetToday = async () => {
     if (!window.confirm("Reset today's hydration progress?")) return;
     setLoading(true);
@@ -148,11 +159,12 @@ const Hydration = () => {
           .water-fill { display: none; }
         }
       `}</style>
-    <div className="space-y-6 max-w-2xl mx-auto w-full">
+    <div className="space-y-6 max-w-4xl mx-auto w-full">
       <div className="flex justify-between items-center">
         <h2 className="text-lg sm:text-2xl font-bold flex items-center gap-2">
           <Droplets className="text-sky-600 h-5 w-5 sm:h-6 sm:w-6"/> Hydration Tracking
         </h2>
+        <div className="flex items-center gap-3">
         <button 
           onClick={resetToday} 
           disabled={loading}
@@ -160,6 +172,12 @@ const Hydration = () => {
         >
           <RotateCcw className="w-4 h-4" /> Reset Today
         </button>
+        {data.logs && data.logs.length > 0 && !loading && (
+          <button onClick={clearHydrationHistory} className="flex items-center gap-2 text-xs sm:text-sm text-text-secondary hover:text-red-500 transition-colors disabled:opacity-50 cursor-pointer">
+            <RotateCcw className="w-4 h-4" /> Clear History
+          </button>
+        )}
+        </div>
       </div>
      
       {loading ? (
@@ -295,17 +313,24 @@ const Hydration = () => {
             {data.logs.length === 0 ? (
               <p className="text-text-secondary text-center py-4 bg-background /50 rounded-xl">No logs today yet.</p>
             ) : (
-              data.logs.map((log) => (
-                <div key={log._id} className="flex justify-between items-center p-4 bg-surface rounded-xl border border-border-color">
-                  <div className="flex items-center gap-3">
-                    <Droplets className="w-5 h-5 text-sky-500 shrink-0" />
-                    <span className="font-medium text-text-sky">{log.amount} ml</span>
+              <>
+                {data.logs.slice().reverse().slice(0, showAllHistory ? data.logs.length : 7).map((log) => (
+                  <div key={log._id} className="flex justify-between items-center p-4 bg-surface rounded-xl border border-border-color">
+                    <div className="flex items-center gap-3">
+                      <Droplets className="w-5 h-5 text-sky-500 shrink-0" />
+                      <span className="font-medium text-text-sky">{log.amount} ml</span>
+                    </div>
+                    <span className="text-sm text-text-secondary">
+                      {new Date(log.date).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                    </span>
                   </div>
-                  <span className="text-sm text-text-secondary">
-                    {new Date(log.date).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
-                  </span>
-                </div>
-              ))
+                ))}
+                {data.logs.length > 7 && (
+                  <button onClick={() => setShowAllHistory(!showAllHistory)} className="w-full text-sm text-sky-600 cursor-pointer py-2">
+                    {showAllHistory ? 'Show less' : `Show all (${data.logs.length})`}
+                  </button>
+                )}
+              </>
             )}
           </div>
         )}
@@ -316,3 +341,4 @@ const Hydration = () => {
 };
 
 export default Hydration;
+
