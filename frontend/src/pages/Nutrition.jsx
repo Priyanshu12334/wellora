@@ -170,7 +170,7 @@ const Nutrition = () => {
         </p>
       </header>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-10 items-start max-w-[1460px] mx-auto">
         {/* Left/Main Section: Search & Results */}
         <div className="md:col-span-2 space-y-6">
           {/* Search Bar */}
@@ -195,7 +195,7 @@ const Nutrition = () => {
               </button>
             </form>
 
-            {usuals.length > 0 && <div className="mt-5"><div className="text-xs font-bold uppercase tracking-wider text-text-secondary mb-2">Your usuals</div><div className="flex flex-wrap gap-2">{usuals.map(item => <div key={item._id} className="inline-flex items-center gap-1 rounded-full bg-sky-500/10 border border-sky-500/20 pl-3 pr-1 py-1 text-xs"><button onClick={() => addFood(item, getUsualAmount(item))} className="font-semibold text-text-sky cursor-pointer">{item.name} · {getDisplayedQuantity(item)} {getItemUnit(item).toLowerCase()}</button><button onClick={() => removeUsual(item._id)} aria-label={`Remove ${item.name} from usuals`} className="p-1 text-text-secondary hover:text-rose-500 cursor-pointer"><Trash2 className="w-3.5 h-3.5 cursor-pointer" /></button></div>)}</div></div>}
+            {usuals.length > 0 && <div className="mt-5"><div className="text-xs font-bold uppercase tracking-wider text-text-secondary mb-2">Your usuals</div><div className="flex flex-wrap gap-2">{usuals.map(item => <div key={item._id} className="inline-flex items-center gap-1 rounded-full bg-white border-2 border-[#0284C7] text-[#0F172A] pl-3 pr-1 py-1 text-xs md:hover:bg-[#F0F9FF] transition-colors"><button onClick={() => addFood(item, getUsualAmount(item))} className="font-semibold text-[#0F172A] cursor-pointer">{item.name} · {getDisplayedQuantity(item)} {getItemUnit(item).toLowerCase()}</button><button onClick={() => removeUsual(item._id)} aria-label={`Remove ${item.name} from usuals`} className="p-1 text-text-secondary hover:text-rose-500 cursor-pointer"><Trash2 className="w-3.5 h-3.5 cursor-pointer text-[#0F172A] hover:text-[#DC2626]" /></button></div>)}</div></div>}
 
             {errorText && (
               <p className="text-sm text-center text-rose-500 mt-4 font-medium">
@@ -254,25 +254,25 @@ const Nutrition = () => {
 
                 {/* Macro values Grid */}
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-                  <div className="bg-[#FAFAF7] border border-[#E5E7EB] p-3 rounded-xl text-center">
-                    <span className="text-xs font-semibold text-slate-700 block">Calories</span>
-                    <span className="text-xl font-bold text-slate-900 block mt-1">{Math.round(numericMacro(foodResult.calories) * (portionValid ? portionGrams / 100 : 0))} kcal</span>
+                  <div className="bg-[#FFF7ED] border border-[#FED7AA] p-3 rounded-xl text-center">
+                    <span className="text-xs font-semibold text-orange-800 block">Calories</span>
+                    <span className="text-xl font-bold text-orange-900 block mt-1">{Math.round(numericMacro(foodResult.calories) * (portionValid ? portionGrams / 100 : 0))} kcal</span>
                   </div>
-                  <div className="bg-[#FAFAF7] border border-[#E5E7EB] p-3 rounded-xl text-center">
-                    <span className="text-xs font-semibold text-slate-700 block">Protein</span>
-                    <span className="text-xl font-bold text-emerald-600 block mt-1">{(numericMacro(foodResult.protein) * (portionValid ? portionGrams / 100 : 0)).toFixed(1)}g</span>
+                  <div className="bg-[#ECFDF5] border border-[#A7F3D0] p-3 rounded-xl text-center">
+                    <span className="text-xs font-semibold text-emerald-800 block">Protein</span>
+                    <span className="text-xl font-bold text-emerald-900 block mt-1">{(numericMacro(foodResult.protein) * (portionValid ? portionGrams / 100 : 0)).toFixed(1)}g</span>
                   </div>
-                  <div className="bg-[#FAFAF7] border border-[#E5E7EB] p-3 rounded-xl text-center">
-                    <span className="text-xs font-semibold text-slate-700 block">Carbs</span>
-                    <span className="text-xl font-bold text-amber-600 block mt-1">{(numericMacro(foodResult.carbs) * (portionValid ? portionGrams / 100 : 0)).toFixed(1)}g</span>
+                  <div className="bg-[#FFFBEB] border border-[#FDE68A] p-3 rounded-xl text-center">
+                    <span className="text-xs font-semibold text-amber-800 block">Carbs</span>
+                    <span className="text-xl font-bold text-amber-900 block mt-1">{(numericMacro(foodResult.carbs) * (portionValid ? portionGrams / 100 : 0)).toFixed(1)}g</span>
                   </div>
-                  <div className="bg-[#FAFAF7] border border-[#E5E7EB] p-3 rounded-xl text-center">
-                    <span className="text-xs font-semibold text-slate-700 block">Fats</span>
-                    <span className="text-xl font-bold text-rose-600 block mt-1">{(numericMacro(foodResult.fats) * (portionValid ? portionGrams / 100 : 0)).toFixed(1)}g</span>
+                  <div className="bg-[#FFF1F2] border border-[#FECDD3] p-3 rounded-xl text-center">
+                    <span className="text-xs font-semibold text-pink-800 block">Fats</span>
+                    <span className="text-xl font-bold text-pink-900 block mt-1">{(numericMacro(foodResult.fats) * (portionValid ? portionGrams / 100 : 0)).toFixed(1)}g</span>
                   </div>
                 </div>
 
-                <div className="flex flex-wrap items-end gap-3"><label className="text-xs font-semibold text-text-secondary">Quantity ({foodResult.unit || 'g'})<input type="text" inputMode="decimal" value={portion} onChange={e => setPortion(e.target.value)} className="block mt-1 w-28 px-3 py-2 rounded-lg bg-surface border border-border-color text-text-sky" /></label><button disabled={!portionValid} onClick={() => addFood(foodResult, portionGrams / 100)} className="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-sm font-semibold cursor-pointer disabled:cursor-not-allowed disabled:opacity-50">Add to today's log</button><button disabled={!portionValid} onClick={saveUsual} className="px-4 py-2.5 rounded-xl bg-surface border border-border-color text-text-sky text-sm font-semibold cursor-pointer disabled:cursor-not-allowed disabled:opacity-50">Save as usual</button></div>
+                <div className="flex flex-wrap items-end gap-3"><label className="text-xs font-semibold text-text-secondary">Quantity ({foodResult.unit || 'g'})<input type="text" inputMode="decimal" value={portion} onChange={e => setPortion(e.target.value)} className="block mt-1 w-28 h-10 px-3 py-0 rounded-lg bg-surface border border-border-color text-text-sky" /></label><button disabled={!portionValid} onClick={() => addFood(foodResult, portionGrams / 100)} className="h-10 px-4 w-[170px] flex-1 md:flex-none text-[14px] rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-semibold cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 whitespace-nowrap">Add to today's log</button><button disabled={!portionValid} onClick={saveUsual} className="h-10 px-4 w-[170px] flex-1 md:flex-none text-[14px] rounded-xl bg-surface border border-border-color text-text-sky font-semibold cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 whitespace-nowrap">Save as usual</button></div>
 
                 {/* Recommendation Panel */}
                 <div className="p-4 bg-[#FAFAF7] border border-[#E5E7EB] rounded-xl flex items-start gap-3">
@@ -328,11 +328,11 @@ const Nutrition = () => {
             </motion.div>
           )}
 
-          <div className="glass-card p-6 space-y-4"><div className="space-y-2"><div className="flex items-center justify-between gap-3"><h3 className="font-bold text-lg text-text-sky">{logTitle}</h3><div className="flex items-center gap-1"><button onClick={() => navigateLogDay(-1)} disabled={!earliestLogDate || selectedLogDate <= earliestLogDate} aria-label="View previous day" className="p-2 rounded-lg text-text-secondary hover:text-sky-600 hover:bg-surface cursor-pointer disabled:cursor-not-allowed disabled:opacity-40"><ChevronLeft className="w-4 h-4" /></button><button onClick={() => navigateLogDay(1)} disabled={selectedLogDate >= todayLogDate} aria-label="View next day" className="p-2 rounded-lg text-text-secondary hover:text-sky-600 hover:bg-surface cursor-pointer disabled:cursor-not-allowed disabled:opacity-40"><ChevronRight className="w-4 h-4" /></button></div></div><div className="flex items-center justify-between gap-2"><div className="whitespace-nowrap sm:px-3 sm:py-1 sm:text-lg sm:font-semibold rounded-full bg-sky-100 px-3 py-1 text-xs font-semibold text-slate-700"><span>{logs.length} {logs.length === 1 ? 'item' : 'items'}</span><span className="font-bold text-sky-900">· {Math.round(logs.reduce((sum, item) => sum + item.calories, 0))} kcal</span></div><div className="flex items-center gap-1">{lastAdded && selectedLogDate === todayLogDate && <button onClick={() => removeLog(lastAdded)} className="flex items-center gap-1 text-xs text-sky-600 font-semibold cursor-pointer"><RotateCcw className="w-3.5 h-3.5 cursor-pointer" /> Undo</button>}</div></div></div>{logs.length === 0 ? <p className="text-sm text-text-secondary">No foods logged for this date.</p> : <div className="space-y-2">{logs.map(item => <div key={item._id} className="flex items-center justify-between gap-3 p-3 bg-surface rounded-xl"><div><div className="text-sm font-semibold text-text-sky"><span className="capitalize">{item.name}</span> <span className="text-xs text-text-secondary font-normal">· {getDisplayedQuantity(item)} {getItemUnit(item)}</span></div><div className="text-xs text-text-secondary mt-1">{item.calories} kcal · P {item.protein}g · C {item.carbs}g · F {item.fats}g</div></div><button onClick={() => removeLog(item._id)} aria-label={`Delete ${item.name}`} className="p-2 text-text-secondary hover:text-rose-500 cursor-pointer"><Trash2 className="w-4 h-4 cursor-pointer" /></button></div>)}</div>}</div>
+          <div className="glass-card p-6 space-y-4"><div className="space-y-2"><div className="flex items-center justify-between gap-3"><h3 className="font-bold text-lg text-text-sky">{logTitle}</h3><div className="flex items-center gap-1"><button onClick={() => navigateLogDay(-1)} disabled={!earliestLogDate || selectedLogDate <= earliestLogDate} aria-label="View previous day" className="p-2 rounded-lg text-text-secondary hover:text-sky-600 hover:bg-surface cursor-pointer disabled:cursor-not-allowed disabled:opacity-40"><ChevronLeft className="w-4 h-4" /></button><button onClick={() => navigateLogDay(1)} disabled={selectedLogDate >= todayLogDate} aria-label="View next day" className="p-2 rounded-lg text-text-secondary hover:text-sky-600 hover:bg-surface cursor-pointer disabled:cursor-not-allowed disabled:opacity-40"><ChevronRight className="w-4 h-4" /></button></div></div><div className="flex items-center justify-between gap-2"><div className="whitespace-nowrap sm:px-3 sm:py-1 sm:text-lg sm:font-semibold rounded-full bg-sky-100 px-3 py-1 text-xs font-semibold text-slate-700"><span>{logs.length} {logs.length === 1 ? 'item' : 'items'}</span><span className="font-bold text-sky-900">· {Math.round(logs.reduce((sum, item) => sum + item.calories, 0))} kcal</span></div><div className="flex items-center gap-1">{lastAdded && selectedLogDate === todayLogDate && <button onClick={() => removeLog(lastAdded)} className="flex items-center gap-1 text-xs text-sky-600 font-semibold cursor-pointer"><RotateCcw className="w-3.5 h-3.5 cursor-pointer" /> Undo</button>}</div></div></div>{logs.length === 0 ? <p className="text-sm text-text-secondary">No foods logged for this date.</p> : <div className="space-y-2">{logs.map(item => <div key={item._id} className="flex items-center justify-between gap-3 p-3 bg-white border border-[#E0F2FE] rounded-xl"><div><div className="text-sm font-semibold text-text-sky"><span className="capitalize">{item.name}</span> <span className="text-xs text-text-secondary font-normal">· {getDisplayedQuantity(item)} {getItemUnit(item)}</span></div><div className="text-xs text-text-secondary mt-1">{item.calories} kcal · P {item.protein}g · C {item.carbs}g · F {item.fats}g</div></div><button onClick={() => removeLog(item._id)} aria-label={`Delete ${item.name}`} className="p-2 text-text-secondary hover:text-rose-500 cursor-pointer"><Trash2 className="w-4 h-4 cursor-pointer" /></button></div>)}</div>}</div>
         </div>
 
         {/* Right Section: Meal Suggestions (Featured Recommendation Card) */}
-        <div className="space-y-6">
+    <div className="space-y-6 max-w-[1460px] mx-auto" style={{ background: '#F8FAFC', backgroundImage: 'radial-gradient(ellipse 80% 40% at 50% 0%, rgba(186,230,253,0.35), transparent), radial-gradient(ellipse 60% 30% at 80% 0%, rgba(187,247,208,0.25), transparent)' }}>
           <div className="glass-card p-6 bg-gradient-to-br from-sky-600 to-sky-700 text-white relative overflow-hidden">
             <div className="absolute top-0 right-0 p-6 opacity-10 pointer-events-none">
               <ChefHat className="w-32 h-32" />
@@ -387,19 +387,19 @@ const Nutrition = () => {
                   </div>
 
                   <div className="space-y-3">
-                    <div className="bg-white/10 p-3 rounded-xl border border-white/10">
-                      <span className="text-[10px] uppercase font-bold tracking-wider text-white/70 block">🍳 Breakfast Suggestion</span>
-                      <span className="text-sm font-semibold block mt-0.5">{suggestions.breakfast}</span>
+                    <div className="bg-white p-3 rounded-xl">
+                      <span className="text-[10px] uppercase font-bold tracking-wider text-orange-700 block">🍳 Breakfast Suggestion</span>
+                      <span className="text-sm font-semibold block mt-0.5 text-slate-900">{suggestions.breakfast}</span>
                     </div>
 
-                    <div className="bg-white/10 p-3 rounded-xl border border-white/10">
-                      <span className="text-[10px] uppercase font-bold tracking-wider text-white/70 block">🍛 Lunch Suggestion</span>
-                      <span className="text-sm font-semibold block mt-0.5">{suggestions.lunch}</span>
+                    <div className="bg-white p-3 rounded-xl">
+                      <span className="text-[10px] uppercase font-bold tracking-wider text-green-700 block">🍛 Lunch Suggestion</span>
+                      <span className="text-sm font-semibold block mt-0.5 text-slate-900">{suggestions.lunch}</span>
                     </div>
 
-                    <div className="bg-white/10 p-3 rounded-xl border border-white/10">
-                      <span className="text-[10px] uppercase font-bold tracking-wider text-white/70 block">🥗 Dinner Suggestion</span>
-                      <span className="text-sm font-semibold block mt-0.5">{suggestions.dinner}</span>
+                    <div className="bg-white p-3 rounded-xl">
+                      <span className="text-[10px] uppercase font-bold tracking-wider text-purple-700 block">🥗 Dinner Suggestion</span>
+                      <span className="text-sm font-semibold block mt-0.5 text-slate-900">{suggestions.dinner}</span>
                     </div>
                   </div>
 

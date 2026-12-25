@@ -11,6 +11,7 @@ const Hydration = () => {
   const [adding, setAdding] = useState(false);
   const [isSurging, setIsSurging] = useState(false);
   const [activeRippleBtn, setActiveRippleBtn] = useState(null);
+  const [wave, setWave] = useState(null);
 
   const fetchHydration = useCallback(async (isRefresh = false) => {
     if (!cache.hydration && !isRefresh) {
@@ -63,8 +64,10 @@ const Hydration = () => {
     setAdding(true);
     setIsSurging(true);
     setActiveRippleBtn(amount);
+    setWave({ amount, id: Date.now() });
     setTimeout(() => setIsSurging(false), 1400);
     setTimeout(() => setActiveRippleBtn(null), 600);
+    setTimeout(() => setWave(null), 700);
 
     try {
       await api.post('/hydration', { amount });
@@ -131,6 +134,20 @@ const Hydration = () => {
   const displayPercent = Math.min(Math.round(((animatedTotal || 0) / (goal || 2000)) * 100), 100);
 
   return (
+    <>
+      <style>{`
+        @media (prefers-reduced-motion: no-preference) {
+          .water-fill { animation: waterRise 700ms ease-out forwards; }
+          @keyframes waterRise {
+            0% { transform: translateY(100%); opacity: 1; }
+            70% { transform: translateY(0%); opacity: 1; }
+            100% { transform: translateY(0%); opacity: 0; }
+          }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .water-fill { display: none; }
+        }
+      `}</style>
     <div className="space-y-6 max-w-2xl mx-auto w-full">
       <div className="flex justify-between items-center">
         <h2 className="text-lg sm:text-2xl font-bold flex items-center gap-2">
@@ -207,38 +224,65 @@ const Hydration = () => {
         <button 
           onClick={() => addWater(250)} 
           disabled={adding || loading} 
-          className="glass-card p-4 flex flex-col items-center hover:bg-sky-100/70 dark:hover:bg-sky-900/20 active:scale-95 transition-all duration-200 border-sky-200/80 dark:border-sky-800 disabled:opacity-50 cursor-pointer group relative overflow-hidden"
+          className="p-4 flex flex-col items-center bg-white border border-[#E0F2FE] rounded-2xl shadow-[0_4px_14px_rgba(3,105,161,0.10)] md:hover:shadow-[0_12px_28px_rgba(3,105,161,0.18)] md:hover:bg-[#F0F9FF] md:hover:-translate-y-1 active:scale-[0.97] transition-all duration-200 disabled:opacity-50 cursor-pointer group relative overflow-hidden"
         >
           {activeRippleBtn === 250 && (
             <span className="absolute inset-0 rounded-2xl bg-sky-400/20 animate-ping pointer-events-none" />
           )}
-          <Plus className="w-6 h-6 text-sky-500 mb-2 group-hover:scale-110 transition-transform" />
-          <span className="font-bold">250ml</span>
-          <span className="text-xs text-text-secondary">Glass</span>
+          {wave?.amount === 250 && (
+            <span key={wave.id} className="water-fill absolute inset-0 pointer-events-none z-0 overflow-hidden rounded-2xl">
+              <svg className="absolute bottom-0 left-0 w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+                <path fill="rgba(125,211,252,0.4)" d="M0,100 L0,30 Q25,18 50,30 T100,30 L100,100 Z" />
+              </svg>
+            </span>
+          )}
+          <div className="w-8 h-8 rounded-full bg-[#E0F2FE] flex items-center justify-center mb-2 group-hover:bg-[#0284C7] transition-colors duration-200">
+            <Plus className="w-4 h-4 text-[#0284C7] group-hover:text-white transition-colors duration-200" />
+          </div>
+          <span className="font-bold relative z-10">250ml</span>
+          <span className="text-xs text-text-secondary relative z-10">Glass</span>
         </button>
         <button 
           onClick={() => addWater(500)} 
           disabled={adding || loading} 
-          className="glass-card p-4 flex flex-col items-center hover:bg-sky-100/70 dark:hover:bg-sky-900/20 active:scale-95 transition-all duration-200 border-sky-200/80 dark:border-sky-800 disabled:opacity-50 cursor-pointer group relative overflow-hidden"
+          className="p-4 flex flex-col items-center bg-white border border-[#E0F2FE] rounded-2xl shadow-[0_4px_14px_rgba(3,105,161,0.10)] md:hover:shadow-[0_12px_28px_rgba(3,105,161,0.18)] md:hover:bg-[#F0F9FF] md:hover:-translate-y-1 active:scale-[0.97] transition-all duration-200 disabled:opacity-50 cursor-pointer group relative overflow-hidden"
         >
           {activeRippleBtn === 500 && (
             <span className="absolute inset-0 rounded-2xl bg-sky-400/20 animate-ping pointer-events-none" />
           )}
-          <Plus className="w-6 h-6 text-sky-500 mb-2 group-hover:scale-110 transition-transform" />
-          <span className="font-bold">500ml</span>
-          <span className="text-xs text-text-secondary">Bottle</span>
+          {wave?.amount === 500 && (
+            <span key={wave.id} className="water-fill absolute inset-0 pointer-events-none z-0 overflow-hidden rounded-2xl">
+              <svg className="absolute bottom-0 left-0 w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+                <path fill="rgba(125,211,252,0.4)" d="M0,100 L0,30 Q25,18 50,30 T100,30 L100,100 Z" />
+              </svg>
+            </span>
+          )}
+          <div className="w-8 h-8 rounded-full bg-[#E0F2FE] flex items-center justify-center mb-2 group-hover:bg-[#0284C7] transition-colors duration-200">
+            <Plus className="w-4 h-4 text-[#0284C7] group-hover:text-white transition-colors duration-200" />
+          </div>
+          <span className="font-bold relative z-10">500ml</span>
+          <span className="text-xs text-text-secondary relative z-10">Bottle</span>
         </button>
         <button 
           onClick={() => addWater(1000)} 
           disabled={adding || loading} 
-          className="glass-card p-4 flex flex-col items-center hover:bg-sky-100/70 dark:hover:bg-sky-900/20 active:scale-95 transition-all duration-200 border-sky-200/80 dark:border-sky-800 disabled:opacity-50 cursor-pointer group relative overflow-hidden"
+          className="p-4 flex flex-col items-center bg-white border border-[#E0F2FE] rounded-2xl shadow-[0_4px_14px_rgba(3,105,161,0.10)] md:hover:shadow-[0_12px_28px_rgba(3,105,161,0.18)] md:hover:bg-[#F0F9FF] md:hover:-translate-y-1 active:scale-[0.97] transition-all duration-200 disabled:opacity-50 cursor-pointer group relative overflow-hidden"
         >
           {activeRippleBtn === 1000 && (
             <span className="absolute inset-0 rounded-2xl bg-sky-400/20 animate-ping pointer-events-none" />
           )}
-          <Plus className="w-6 h-6 text-sky-500 mb-2 group-hover:scale-110 transition-transform" />
-          <span className="font-bold">1L</span>
-          <span className="text-xs text-text-secondary">Jug</span>
+          {wave?.amount === 1000 && (
+            <span key={wave.id} className="water-fill absolute inset-0 pointer-events-none z-0 overflow-hidden rounded-2xl">
+              <svg className="absolute bottom-0 left-0 w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+                <path fill="rgba(125,211,252,0.4)" d="M0,100 L0,30 Q25,18 50,30 T100,30 L100,100 Z" />
+              </svg>
+            </span>
+          )}
+          <div className="w-8 h-8 rounded-full bg-[#E0F2FE] flex items-center justify-center mb-2 group-hover:bg-[#0284C7] transition-colors duration-200">
+            <Plus className="w-4 h-4 text-[#0284C7] group-hover:text-white transition-colors duration-200" />
+          </div>
+          <span className="font-bold relative z-10">1L</span>
+          <span className="text-xs text-text-secondary relative z-10">Jug</span>
         </button>
       </div>
 
@@ -267,6 +311,7 @@ const Hydration = () => {
         )}
       </div>
     </div>
+    </>
   );
 };
 

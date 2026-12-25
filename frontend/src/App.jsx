@@ -28,7 +28,7 @@ function App() {
   return (
   <>
   <VercelAnalytics />
-  <ToastContainer position="top-center" autoClose={3000} hideProgressBar />
+  <ToastContainer position="top-center" autoClose={3000} hideProgressBar style={{ fontFamily: 'Roboto, sans-serif' }} />
   <Routes>
   <Route path="/" element={user && user.onboardingCompleted ? <Navigate to="/dashboard" /> : <Landing />} />
   <Route path="/login" element={user && user.onboardingCompleted ? <Navigate to="/dashboard" /> : <Login />} />

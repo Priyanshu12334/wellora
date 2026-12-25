@@ -214,7 +214,7 @@ const MedicalReports = () => {
                     onClick={() => setSelectedReport(report)}
                     className={`p-3 rounded-xl cursor-pointer border transition-all duration-200 flex items-start justify-between gap-2 group ${
                       selectedReport?._id === report._id 
-                        ? 'bg-sky-50 dark:bg-sky-700/20 border-sky-200 dark:border-sky-800' 
+                        ? 'bg-[#E0F2FE] border-[#38BDF8]' 
                         : 'border-transparent bg-surface hover:bg-slate-200 dark:hover:bg-slate-200'
                     }`}
                   >

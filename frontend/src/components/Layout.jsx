@@ -257,7 +257,7 @@ const SimpleMoreMenuItem = ({ to, icon, label, onClick, isActive }) => (
     onClick={onClick}
     className={`flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all duration-200 active:scale-[0.98] ${
       isActive 
-        ? 'bg-[#E0F2FE] text-[#0369A1] dark:bg-[#0369A1]/20 dark:text-[#0369A1] font-semibold' 
+        ? 'bg-[#E0F2FE] text-[#0369A1] font-semibold' 
         : 'text-text-secondary hover:bg-surface hover:text-sky-600'
     }`}
   >
