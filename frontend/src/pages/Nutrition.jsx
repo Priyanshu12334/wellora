@@ -22,10 +22,8 @@ const Nutrition = () => {
         .format(new Date(`${selectedLogDate}T00:00:00.000Z`))}`;
   const [query, setQuery] = useState('');
   const [searchLoading, setSearchLoading] = useState(false);
-  const [suggestionLoading, setSuggestionLoading] = useState(true);
   const [foodResult, setFoodResult] = useState(null);
   const [alternatives, setAlternatives] = useState([]);
-  const [suggestions, setSuggestions] = useState(null);
   const [errorText, setErrorText] = useState('');
   const [portion, setPortion] = useState('100');
   const [logs, setLogs] = useState([]);
@@ -33,6 +31,11 @@ const Nutrition = () => {
   const [lastAdded, setLastAdded] = useState(null);
 
   const [preference, setPreference] = useState(localStorage.getItem('nutritionPreference') || 'vegetarian');
+
+  const [suggestionLoading, setSuggestionLoading] = useState(true);
+  const [suggestions, setSuggestions] = useState(null);
+  const [contentOpacity, setContentOpacity] = useState(1);
+  const reducedMotion = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const numericMacro = value => Number.parseFloat(String(value || 0)) || 0;
   const portionGrams = Number.parseFloat(portion);
@@ -103,17 +106,22 @@ const Nutrition = () => {
 
   // Fetch meal suggestions on load or when preference changes
   const fetchMealSuggestions = async (pref = preference) => {
+    const isFirst = !suggestions;
     try {
-      setSuggestionLoading(true);
+      if (isFirst) setSuggestionLoading(true);
       const dashboardHealthScore = localStorage.getItem('dashboardHealthScore') !== null
         ? Number(localStorage.getItem('dashboardHealthScore'))
         : 0;
       const res = await api.get(`/nutrition/suggestions?preference=${pref}&healthScore=${dashboardHealthScore}`);
       setSuggestions(res.data);
+      if (!isFirst && !reducedMotion) {
+        setContentOpacity(0);
+        requestAnimationFrame(() => requestAnimationFrame(() => setContentOpacity(1)));
+      }
     } catch (err) {
       console.error('Failed to load meal suggestions', err);
     } finally {
-      setSuggestionLoading(false);
+      if (isFirst) setSuggestionLoading(false);
     }
   };
 
@@ -328,12 +336,12 @@ const Nutrition = () => {
             </motion.div>
           )}
 
-          <div className="glass-card p-6 space-y-4"><div className="space-y-2"><div className="flex items-center justify-between gap-3"><h3 className="font-bold text-lg text-text-sky">{logTitle}</h3><div className="flex items-center gap-1"><button onClick={() => navigateLogDay(-1)} disabled={!earliestLogDate || selectedLogDate <= earliestLogDate} aria-label="View previous day" className="p-2 rounded-lg text-text-secondary hover:text-sky-600 hover:bg-surface cursor-pointer disabled:cursor-not-allowed disabled:opacity-40"><ChevronLeft className="w-4 h-4" /></button><button onClick={() => navigateLogDay(1)} disabled={selectedLogDate >= todayLogDate} aria-label="View next day" className="p-2 rounded-lg text-text-secondary hover:text-sky-600 hover:bg-surface cursor-pointer disabled:cursor-not-allowed disabled:opacity-40"><ChevronRight className="w-4 h-4" /></button></div></div><div className="flex items-center justify-between gap-2"><div className="whitespace-nowrap sm:px-3 sm:py-1 sm:text-lg sm:font-semibold rounded-full bg-sky-100 px-3 py-1 text-xs font-semibold text-slate-700"><span>{logs.length} {logs.length === 1 ? 'item' : 'items'}</span><span className="font-bold text-sky-900">· {Math.round(logs.reduce((sum, item) => sum + item.calories, 0))} kcal</span></div><div className="flex items-center gap-1">{lastAdded && selectedLogDate === todayLogDate && <button onClick={() => removeLog(lastAdded)} className="flex items-center gap-1 text-xs text-sky-600 font-semibold cursor-pointer"><RotateCcw className="w-3.5 h-3.5 cursor-pointer" /> Undo</button>}</div></div></div>{logs.length === 0 ? <p className="text-sm text-text-secondary">No foods logged for this date.</p> : <div className="space-y-2">{logs.map(item => <div key={item._id} className="flex items-center justify-between gap-3 p-3 bg-white border border-[#E0F2FE] rounded-xl"><div><div className="text-sm font-semibold text-text-sky"><span className="capitalize">{item.name}</span> <span className="text-xs text-text-secondary font-normal">· {getDisplayedQuantity(item)} {getItemUnit(item)}</span></div><div className="text-xs text-text-secondary mt-1">{item.calories} kcal · P {item.protein}g · C {item.carbs}g · F {item.fats}g</div></div><button onClick={() => removeLog(item._id)} aria-label={`Delete ${item.name}`} className="p-2 text-text-secondary hover:text-rose-500 cursor-pointer"><Trash2 className="w-4 h-4 cursor-pointer" /></button></div>)}</div>}</div>
+          <div className="glass-card p-6 space-y-4"><div className="space-y-2"><div className="flex items-center justify-between gap-3"><h3 className="font-bold text-lg text-text-sky">{logTitle}</h3><div className="flex items-center gap-1"><button onClick={() => navigateLogDay(-1)} disabled={!earliestLogDate || selectedLogDate <= earliestLogDate} aria-label="View previous day" className="p-2 rounded-lg text-text-secondary hover:text-sky-600 hover:bg-surface cursor-pointer disabled:cursor-not-allowed disabled:opacity-40"><ChevronLeft className="w-4 h-4" /></button><button onClick={() => navigateLogDay(1)} disabled={selectedLogDate >= todayLogDate} aria-label="View next day" className="p-2 rounded-lg text-text-secondary hover:text-sky-600 hover:bg-surface cursor-pointer disabled:cursor-not-allowed disabled:opacity-40"><ChevronRight className="w-4 h-4" /></button></div></div><div className="flex items-center justify-between gap-2"><div className="whitespace-nowrap sm:px-3 sm:py-1 sm:text-lg sm:font-semibold rounded-full bg-sky-100 px-3 py-1 text-xs font-semibold text-slate-700"><span>{logs.length} {logs.length === 1 ? 'item' : 'items'}</span><span className="font-bold text-sky-900"> · {Math.round(logs.reduce((sum, item) => sum + item.calories, 0))} kcal</span></div><div className="flex items-center gap-1">{lastAdded && selectedLogDate === todayLogDate && <button onClick={() => removeLog(lastAdded)} className="flex items-center gap-1 text-xs text-sky-600 font-semibold cursor-pointer"><RotateCcw className="w-3.5 h-3.5 cursor-pointer" /> Undo</button>}</div></div></div>{logs.length === 0 ? <p className="text-sm text-text-secondary">No foods logged for this date.</p> : <div className="space-y-2">{logs.map(item => <div key={item._id} className="flex items-center justify-between gap-3 p-3 bg-white border border-[#E0F2FE] rounded-xl"><div><div className="text-sm font-semibold text-text-sky"><span className="capitalize">{item.name}</span> <span className="text-xs text-text-secondary font-normal">· {getDisplayedQuantity(item)} {getItemUnit(item)}</span></div><div className="text-xs text-text-secondary mt-1">{item.calories} kcal · P {item.protein}g · C {item.carbs}g · F {item.fats}g</div></div><button onClick={() => removeLog(item._id)} aria-label={`Delete ${item.name}`} className="p-2 text-text-secondary hover:text-rose-500 cursor-pointer"><Trash2 className="w-4 h-4 cursor-pointer" /></button></div>)}</div>}</div>
         </div>
 
         {/* Right Section: Meal Suggestions (Featured Recommendation Card) */}
-    <div className="space-y-6 max-w-[1460px] mx-auto" style={{ background: '#F8FAFC', backgroundImage: 'radial-gradient(ellipse 80% 40% at 50% 0%, rgba(186,230,253,0.35), transparent), radial-gradient(ellipse 60% 30% at 80% 0%, rgba(187,247,208,0.25), transparent)' }}>
-          <div className="glass-card p-6 bg-gradient-to-br from-sky-600 to-sky-700 text-white relative overflow-hidden min-h-[430px] sm:min-h-[460px] shrink-0">
+    <div className="w-full space-y-6 max-w-[1460px] mx-auto" style={{ background: '#F8FAFC', backgroundImage: 'radial-gradient(ellipse 80% 40% at 50% 0%, rgba(186,230,253,0.35), transparent), radial-gradient(ellipse 60% 30% at 80% 0%, rgba(187,247,208,0.25), transparent)' }}>
+          <div className="glass-card p-6 w-full bg-gradient-to-br from-sky-600 to-sky-700 text-white relative overflow-hidden min-h-[430px] sm:min-h-[460px] shrink-0">
             <div className="absolute top-0 right-0 p-6 opacity-10 pointer-events-none">
               <ChefHat className="w-32 h-32" />
             </div>
@@ -373,39 +381,39 @@ const Nutrition = () => {
               {suggestionLoading ? (
                 <div className="animate-pulse space-y-4 pt-2">
                   <div className="h-4 w-2/3 bg-white/20 rounded"></div>
-                    <div className="h-[46px] bg-white/20 rounded-xl"></div>
-                    <div className="h-[46px] bg-white/20 rounded-xl"></div>
-                    <div className="h-[46px] bg-white/20 rounded-xl"></div>
-                    <div className="h-[40px] bg-white/20 rounded-xl"></div>
+                  <div className="h-[46px] bg-white/20 rounded-xl"></div>
+                  <div className="h-[46px] bg-white/20 rounded-xl"></div>
+                  <div className="h-[46px] bg-white/20 rounded-xl"></div>
+                  <div className="h-[40px] bg-white/20 rounded-xl"></div>
                 </div>
               ) : suggestions ? (
-                <div className="space-y-4">
+                <div className="space-y-4" style={{ opacity: contentOpacity, transition: reducedMotion ? 'none' : 'opacity 200ms' }}>
                   <div>
                     <div className="flex justify-between items-center border-b border-white/20 pb-2">
-                      <span className="text-xs text-white/70">Based on Daily Wellness Score</span>
+                      <span className="text-xs text-white">Based on Daily Wellness Score</span>
                       <span className="bg-white/20 px-2 py-0.5 rounded-full text-xs font-bold">{suggestions.score} %</span>
                     </div>
                   </div>
 
-                  <div className="space-y-3">
-                    <div className="bg-white p-3 rounded-xl">
-                      <span className="text-[10px] uppercase font-bold tracking-wider text-orange-700 block">🍳 Breakfast Suggestion</span>
+                  <div className="space-y-3" key={preference}>
+                    <div className="bg-white p-3 rounded-xl meal-card-in" style={{ animationDelay: '0ms' }}>
+                      <span className="text-[10px] uppercase font-bold tracking-wider block" style={{ color: preference === 'vegetarian' ? '#15803D' : '#DC2626' }}>Breakfast Suggestion</span>
                       <span className="text-sm font-semibold block mt-0.5 text-slate-900">{suggestions.breakfast}</span>
                     </div>
 
-                    <div className="bg-white p-3 rounded-xl">
-                      <span className="text-[10px] uppercase font-bold tracking-wider text-green-700 block">🍛 Lunch Suggestion</span>
+                    <div className="bg-white p-3 rounded-xl meal-card-in" style={{ animationDelay: '80ms' }}>
+                      <span className="text-[10px] uppercase font-bold tracking-wider block" style={{ color: preference === 'vegetarian' ? '#15803D' : '#DC2626' }}>Lunch Suggestion</span>
                       <span className="text-sm font-semibold block mt-0.5 text-slate-900">{suggestions.lunch}</span>
                     </div>
 
-                    <div className="bg-white p-3 rounded-xl">
-                      <span className="text-[10px] uppercase font-bold tracking-wider text-purple-700 block">🥗 Dinner Suggestion</span>
+                    <div className="bg-white p-3 rounded-xl meal-card-in" style={{ animationDelay: '160ms' }}>
+                      <span className="text-[10px] uppercase font-bold tracking-wider block" style={{ color: preference === 'vegetarian' ? '#15803D' : '#DC2626' }}>Dinner Suggestion</span>
                       <span className="text-sm font-semibold block mt-0.5 text-slate-900">{suggestions.dinner}</span>
                     </div>
                   </div>
 
                   <div className="p-3 bg-white/10 rounded-xl border border-white/5 text-xs italic text-center text-white/95">
-                    "{suggestions.advice}"
+                    {suggestions.advice}
                   </div>
                 </div>
               ) : (

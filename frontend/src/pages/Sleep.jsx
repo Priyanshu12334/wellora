@@ -204,24 +204,24 @@ const Sleep = () => {
   // ── Render ─────────────────────────────────────────────────────────────────
   return (
     <div className="space-y-6 max-w-4xl mx-auto w-full">
-      <div className="flex justify-between items-center">
-        <h2 className="text-lg sm:text-2xl font-bold flex items-center gap-2">
+      <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2">
+        <h2 className="text-lg sm:text-2xl font-bold flex items-center gap-2 whitespace-nowrap">
           {/* Moon glows softly for ~1.8s after a successful log */}
           <Moon
             className={`h-5 w-5 sm:h-6 sm:w-6 text-[#6366F1] transition-all duration-300 ${glowing ? 'animate-moon-glow' : ''}`}
           />
           Sleep Tracking
         </h2>
-        <div className="flex items-center gap-3">
+        <div className="flex gap-2">
         <button
           onClick={resetToday}
           disabled={loading}
-          className="flex items-center gap-2 text-xs sm:text-sm text-text-secondary hover:text-red-500 transition-colors disabled:opacity-50 cursor-pointer"
+          className="flex-1 sm:flex-none flex items-center justify-center gap-1.5 text-xs sm:text-sm border border-border-color rounded-lg px-2 py-1.5 text-text-secondary hover:text-red-500 transition-colors disabled:opacity-50 cursor-pointer whitespace-nowrap"
         >
-          <RotateCcw className="w-4 h-4" /> Reset Today's Sleep
+          <RotateCcw className="w-4 h-4" /> Reset Today
         </button>
         {data.history && data.history.length > 0 && !loading && (
-          <button onClick={clearSleepHistory} className="flex items-center gap-2 text-xs sm:text-sm text-text-secondary hover:text-red-500 transition-colors cursor-pointer">
+          <button onClick={clearSleepHistory} className="flex-1 sm:flex-none flex items-center justify-center gap-1.5 text-xs sm:text-sm border border-red-200 rounded-lg px-2 py-1.5 text-red-500 hover:text-red-600 transition-colors cursor-pointer whitespace-nowrap">
             <RotateCcw className="w-4 h-4" /> Clear History
           </button>
         )}

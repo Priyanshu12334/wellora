@@ -254,6 +254,15 @@
     linear-gradient(180deg, #1677C9 0%, #3B91D5 38%, #72B8E8 68%, #FFFFFF 100%);
 }
 
+@keyframes meal-card-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.meal-card-in { animation: meal-card-in 250ms ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  .meal-card-in { animation: none; }
+}
+
 @media (max-width: 639px) {
   .wellora-landing {
     overflow-x: clip;

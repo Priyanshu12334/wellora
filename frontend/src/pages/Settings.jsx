@@ -173,25 +173,16 @@ const Settings = () => {
  </div>
 
  <div className="pt-2 flex justify-end">
- <button type="submit" disabled={loading || !profileLoaded} className="btn-sky w-auto px-8">
- {loading ? 'Saving...' : 'Save Changes'}
- </button>
+  <button type="submit" disabled={loading || !profileLoaded} className="btn-sky w-auto px-6 py-2.5 text-sm">
+  {loading ? 'Saving...' : 'Save Changes'}
+  </button>
  </div>
  </form>
 
   <div className="p-6 border-b border-border-color">
     <h3 className="text-lg font-bold flex items-center gap-2 mb-4"><RotateCcw className="w-5 h-5 text-orange-500" /> Analytics Reset</h3>
     <p className="text-sm text-text-secondary mb-4">Permanently clear your historical data for specific modules.</p>
-    <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-      <button onClick={() => resetAnalytics('hydration')} className="p-3 border border-border-color rounded-xl text-sm font-medium hover:bg-red-50 hover:text-red-600 transition-colors cursor-pointer">
-        Reset Hydration
-      </button>
-      <button onClick={() => resetAnalytics('sleep')} className="p-3 border border-border-color rounded-xl text-sm font-medium hover:bg-red-50 hover:text-red-600 transition-colors cursor-pointer">
-        Reset Sleep
-      </button>
-      <button onClick={() => resetAnalytics('mood')} className="p-3 border border-border-color rounded-xl text-sm font-medium hover:bg-red-50 hover:text-red-600 transition-colors cursor-pointer">
-        Reset Mood
-      </button>
+    <div className="grid grid-cols-1 md:grid-cols-1 gap-4">
       <button onClick={() => resetAnalytics('all')} className="py-3 px-2 bg-red-400 text-white rounded-xl text-[14px] font-medium hover:bg-red-500 transition-colors cursor-pointer whitespace-nowrap">
         Reset All Analytics
       </button>
@@ -237,12 +228,12 @@ const Settings = () => {
     </div>
   </div>
 <div className="p-6">
-  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-    <div className="min-w-0">
+    <div className="flex flex-row items-center justify-between gap-4">
+      <div className="min-w-0">
       <h3 className="text-lg font-bold text-red-600 dark:text-red-400 mb-2">Danger Zone</h3>
       <p className="text-sm text-red-500/80">Logging out will end your current session.</p>
     </div>
-    <button onClick={handleLogout} className="self-start sm:self-auto flex items-center justify-center gap-2 px-4 py-2 bg-red-400 hover:bg-red-500 text-white rounded-xl transition-colors font-medium cursor-pointer whitespace-nowrap">
+    <button onClick={handleLogout} className="flex items-center justify-center gap-2 px-4 py-2 bg-red-400 hover:bg-red-500 text-white rounded-xl transition-colors font-medium cursor-pointer whitespace-nowrap">
     <LogOut className="w-4 h-4" /> Log Out
     </button>
   </div>

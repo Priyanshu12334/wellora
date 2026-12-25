@@ -162,11 +162,11 @@ const MedicalReports = () => {
   return (
     <div className="space-y-6 pb-24 md:pb-6">
       <header className="mb-4">
-        <h1 className="text-lg sm:text-2xl md:text-4xl font-bold flex items-center gap-2">
-          <FileText className="text-red-800 w-5 h-5 sm:w-8 sm:h-8 md:w-10 md:h-10 shrink-0" />
+        <h1 className="text-lg sm:text-2xl font-bold flex items-center gap-2">
+          <FileText fill="none" strokeWidth={2} className="text-[#92400E] h-5 w-5 sm:h-6 sm:w-6 shrink-0" />
           Medical Report Simplifier
         </h1>
-        <p className="text-text-secondary text-xs sm:text-base mt-1.5">
+        <p className="text-text-secondary text-xs sm:text-sm mt-1.5">
           Upload PDF or image medical reports to extract, analyze, and translate clinical terms into patient-friendly summaries.
         </p>
       </header>
@@ -231,7 +231,7 @@ const MedicalReports = () => {
                     </div>
                     <button 
                       onClick={(e) => handleDelete(e, report._id)}
-                      className="text-text-secondary hover:text-red-500 hover:bg-slate-100 dark:hover:bg-slate-800/50 p-1.5 rounded-lg transition-all shrink-0"
+                      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-text-secondary transition-colors cursor-pointer hover:bg-transparent focus:bg-transparent active:bg-transparent hover:text-[#DC2626] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DC2626] focus-visible:ring-offset-2"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>

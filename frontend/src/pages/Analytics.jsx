@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { BarChart3, Activity, Smile, RefreshCw } from 'lucide-react';
+import { BarChart3, RefreshCw } from 'lucide-react';
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, AreaChart, Area, CartesianGrid } from 'recharts';
 import { useData } from '../context/DataContext';
 import { toast } from 'react-toastify';
@@ -9,12 +9,12 @@ import { MOODS } from '../utils/moodConfig';
 const CustomTooltip = ({ active, payload, label, unit }) => {
   if (active && payload && payload.length) {
     return (
-      <div className="bg-card/95 dark:bg-slate-900/95 backdrop-blur-md border border-border-color shadow-lg p-3 rounded-xl text-xs font-semibold text-text-sky">
-        <p className="text-text-secondary mb-0.5">{label}</p>
-        <p className="text-sky-600 dark:text-sky-400 font-bold text-sm">
-          {payload[0].value} {unit}
-        </p>
-      </div>
+      <div className="bg-slate-900/95 backdrop-blur-md border border-white/10 shadow-lg p-3 rounded-xl text-xs font-semibold text-white">
+          <p className="text-white mb-0.5">{label}</p>
+          <p className="text-white font-bold text-sm">
+            {payload[0].value} {unit}
+          </p>
+        </div>
     );
   }
   return null;
@@ -117,18 +117,14 @@ const Analytics = () => {
 
   // Dynamic Ticks
   const maxHydration = Math.max(...hydrationData.map(d => d.amount), 2500);
-  const hydrationTicks = [0, 500, 1000, 1500, 2000, 2500];
-  if (maxHydration > 2500) {
-    const extraTick = Math.ceil(maxHydration / 500) * 500;
-    if (!hydrationTicks.includes(extraTick)) hydrationTicks.push(extraTick);
-  }
+  const hydrationTop = Math.ceil(maxHydration / 500) * 500;
+  const hydrationTicks = [];
+  for (let value = 0; value <= hydrationTop; value += 500) hydrationTicks.push(value);
 
   const maxSleep = Math.max(...sleepData.map(d => d.duration), 10);
-  const sleepTicks = [0, 2, 4, 6, 8, 10];
-  if (maxSleep > 10) {
-    const extraTick = Math.ceil(maxSleep / 2) * 2;
-    if (!sleepTicks.includes(extraTick)) sleepTicks.push(extraTick);
-  }
+  const sleepTop = Math.ceil(maxSleep / 2) * 2;
+  const sleepTicks = [];
+  for (let value = 0; value <= sleepTop; value += 2) sleepTicks.push(value);
 
   return (
     <div className="space-y-6 max-w-4xl mx-auto w-full">
@@ -169,7 +165,7 @@ const Analytics = () => {
             {/* Weekly Hydration Chart */}
             <div className="glass-card p-6 border-sky-500/20">
               <h3 className="font-bold text-lg mb-4 text-sky-600 dark:text-sky-600 flex items-center gap-2">
-                <Activity className="w-5 h-5"/> Weekly Hydration
+                Weekly Hydration
               </h3>
               <div className="h-64 w-full">
                 {hydrationData.length > 0 ? (
@@ -192,7 +188,7 @@ const Analytics = () => {
                         axisLine={false} 
                         tickLine={false}
                         ticks={hydrationTicks}
-                        domain={[0, 'auto']}
+                        domain={[0, hydrationTop]}
                         tickFormatter={(value) => `${value} ml`}
                         tick={{ fill: '#64748b', fontSize: 12, fontWeight: 500 }}
                         width={65}
@@ -214,7 +210,7 @@ const Analytics = () => {
             {/* Weekly Sleep Chart */}
             <div className="glass-card p-6 border-indigo-500/20">
               <h3 className="font-bold text-lg mb-4 text-indigo-600 dark:text-indigo-400 flex items-center gap-2">
-                <Activity className="w-5 h-5"/> Weekly Sleep
+                Weekly Sleep
               </h3>
               <div className="h-64 w-full">
                 {sleepData.length > 0 ? (
@@ -231,7 +227,7 @@ const Analytics = () => {
                         axisLine={false} 
                         tickLine={false}
                         ticks={sleepTicks}
-                        domain={[0, 'auto']}
+                        domain={[0, sleepTop]}
                         tickFormatter={(value) => `${value} hrs`}
                         tick={{ fill: '#64748b', fontSize: 12, fontWeight: 500 }}
                         width={55}
@@ -260,7 +256,7 @@ const Analytics = () => {
       ) : (
         <div className="glass-card p-6 border-sky-500/20">
           <h3 className="font-bold text-lg mb-4 text-orange-600 dark:text-orange-400 flex items-center gap-2">
-            <Smile className="w-5 h-5 text-orange-600 dark:text-orange-400"/> Weekly Mood
+            Weekly Mood
           </h3>
           {hasMoodData ? (
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">

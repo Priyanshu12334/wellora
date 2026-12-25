@@ -123,13 +123,13 @@ const Landing = () => {
           <div className="flex flex-col sm:flex-row gap-4 w-full max-w-md sm:max-w-none justify-center items-stretch sm:items-center pt-2">
             <Link 
               to="/signup" 
-              className="px-6 py-2.5 sm:py-3 bg-sky-600 hover:bg-sky-500 text-white rounded-xl shadow-lg shadow-sky-500/30 hover:shadow-sky-500/40 font-semibold text-center transition-all transform hover:-translate-y-0.5 active:translate-y-0 text-xs sm:text-sm"
+              className="px-6 py-2 min-h-[44px] w-full text-[14px] font-semibold text-center flex items-center justify-center pt-1.5 transition-all transform hover:-translate-y-0.5 active:translate-y-0 bg-sky-600 hover:bg-sky-500 text-white rounded-xl shadow-lg shadow-sky-500/30 hover:shadow-sky-500/40 sm:py-3 sm:min-h-auto sm:w-auto sm:text-sm"
             >
               Start Your Health Journey
             </Link>
             <a 
               href="#features" 
-              className="px-6 py-2.5 sm:py-3 border border-[#DCEAF7] bg-white hover:bg-white text-[#172554] shadow-sm hover:shadow-md rounded-xl font-semibold text-center transition-all transform hover:-translate-y-0.5 active:translate-y-0 text-xs sm:text-sm"
+              className="px-6 py-2 min-h-[44px] w-full text-[14px] font-semibold text-center flex items-center justify-center pt-1.5 transition-all transform hover:-translate-y-0.5 active:translate-y-0 border border-[#DCEAF7] bg-white hover:bg-white text-[#172554] shadow-sm hover:shadow-md rounded-xl sm:py-3 sm:min-h-auto sm:w-auto sm:text-sm"
             >
               Learn More
             </a>

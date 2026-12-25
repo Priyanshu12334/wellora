@@ -50,43 +50,51 @@
       "breakfast": [
         "Boiled Eggs + Milk",
         "Omelette + Toast",
-        "Oats + Fruits"
+        "Chicken Sandwich"
       ],
       "lunch": [
         "Egg Curry + Roti",
-        "Roti + Dal + Salad"
+        "Chicken Curry + Rice",
+        "Fish Curry + Rice"
       ],
       "dinner": [
+        "Grilled Chicken + Rice",
         "Fish Curry + Rice",
-        "Paneer Bhurji + Roti"
+        "Chicken Soup + Roti"
       ]
     },
     "midScore": {
       "breakfast": [
         "Omelette + Toast",
-        "Milk + Banana"
+        "Eggs + Milk",
+        "Chicken Wrap"
       ],
       "lunch": [
         "Chicken Curry + Rice",
-        "Veg Curry + Roti"
+        "Egg Fried Rice",
+        "Fish Curry + Roti"
       ],
       "dinner": [
         "Grilled Chicken + Rice",
-        "Vegetable Pulao"
+        "Fish Stew + Rice",
+        "Egg Curry + Roti"
       ]
     },
     "lowScore": {
       "breakfast": [
         "Eggs + Milk",
-        "Sprouts + Banana"
+        "Boiled Eggs + Toast",
+        "Chicken Soup"
       ],
       "lunch": [
         "Chicken Curry + Rice",
-        "Dal + Rice + Salad"
+        "Egg Curry + Roti",
+        "Fish Curry + Rice"
       ],
       "dinner": [
         "Grilled Chicken + Rice",
-        "Moong Dal Khichdi"
+        "Fish Curry + Rice",
+        "Chicken Soup + Roti"
       ]
     }
   }
